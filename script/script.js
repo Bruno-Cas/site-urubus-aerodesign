@@ -112,49 +112,47 @@ const translations = {
     "sobre-btn-patroc": "Patrocinadores",
     "equipe-areas": "ÁREAS",
     "equipe-lead": "Conheça os departamentos técnicos da Urubus Aerodesign",
-    "carousel-aerodinamica": "AERODINÂMICA",
-    "carousel-aerodinamica-desc":
-      '"Responsável pelo estudo das forças do ar sobre a aeronave, garantindo sustentação e eficiência."',
-    "carousel-estabilidade": "ESTABILIDADE E CONTROLE",
-    "carousel-estabilidade-desc":
-      '"Garante que a aeronave seja controlável e mantenha uma trajetória segura durante o voo."',
-    "carousel-desempenho": "DESEMPENHO",
-    "carousel-desempenho-desc":
-      '"Analisa a performance da aeronave, calculando distâncias de decolagem, pouso e carga paga."',
-    "carousel-estruturas": "ESTRUTURAS",
-    "carousel-estruturas-desc":
-      '"Projeta a fuselagem e componentes para suportar as cargas de voo com leveza e resistência."',
-    "carousel-eletrica": "ELÉTRICA",
-    "carousel-eletrica-desc":
-      '"Cuida de toda a parte eletrônica, sistemas de telemetria e aquisição de dados."',
-    "carousel-cargas": "CARGAS E AEROELASTICIDADE",
-    "carousel-cargas-desc":
-      '"Analisa os esforços estruturais e a interação entre as forças aerodinâmicas e a flexibilidade da estrutura."',
-    "carousel-marketing": "MARKETING",
-    "carousel-marketing-desc":
-      '"Gerencia a imagem da equipe, captação de patrocínios e divulgação do projeto."',
-    "carousel-prev": "Anterior",
-    "carousel-next": "Próximo",
+    "area-aerodinamica": "AERODINÂMICA",
+    "area-aerodinamica-desc":
+      "Responsável pelo estudo das forças do ar sobre a aeronave, garantindo sustentação e eficiência.",
+    "area-estabilidade": "ESTABILIDADE E CONTROLE",
+    "area-estabilidade-desc":
+      "Garante que a aeronave seja controlável e mantenha uma trajetória segura durante o voo.",
+    "area-desempenho": "DESEMPENHO",
+    "area-desempenho-desc":
+      "Analisa a performance da aeronave, calculando distâncias de decolagem, pouso e carga paga.",
+    "area-estruturas": "ESTRUTURAS",
+    "area-estruturas-desc":
+      "Projeta a fuselagem e componentes para suportar as cargas de voo com leveza e resistência.",
+    "area-eletrica": "ELÉTRICA",
+    "area-eletrica-desc":
+      "Cuida de toda a parte eletrônica, sistemas de telemetria e aquisição de dados.",
+    "area-cargas": "CARGAS E AEROELASTICIDADE",
+    "area-cargas-desc":
+      "Analisa os esforços estruturais e a interação entre as forças aerodinâmicas e a flexibilidade da estrutura.",
+    "area-marketing": "MARKETING",
+    "area-marketing-desc":
+      "Gerencia a imagem da equipe, captação de patrocínios e divulgação do projeto.",
     "trajetoria-titulo": "NOSSA TRAJETÓRIA",
     "trajetoria-lead": "A evolução da Urubus Aerodesign ao longo dos anos",
     "timeline-2025-title": "ALGUM TITULO",
     "timeline-2025-desc":
-      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
     "timeline-2024-title": "ALGUM TITULO",
     "timeline-2024-desc":
-      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
     "timeline-2023-title": "ALGUM TITULO",
     "timeline-2023-desc":
-      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
     "timeline-2018-title": "TITULO",
     "timeline-2018-desc":
-      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
     "timeline-2016-title": "ALGUM TITULO",
     "timeline-2016-desc":
-      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
     "timeline-2014-title": "ALGUM TITULO",
     "timeline-2014-desc":
-      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
     "patro-titulo": "PATROCINADORES",
     "patro-lead": "Empresas que fazem nosso voo ser possível",
     "patro-btn-parceiro": "SEJA UM PARCEIRO",
@@ -186,49 +184,47 @@ const translations = {
     "sobre-btn-patroc": "Sponsors",
     "equipe-areas": "AREAS",
     "equipe-lead": "Get to know the technical departments of Urubus Aerodesign",
-    "carousel-aerodinamica": "AERODYNAMICS",
-    "carousel-aerodinamica-desc":
-      '"Responsible for studying the forces of air on the aircraft, ensuring lift and efficiency."',
-    "carousel-estabilidade": "STABILITY AND CONTROL",
-    "carousel-estabilidade-desc":
-      '"Ensures the aircraft is controllable and maintains a safe trajectory during flight."',
-    "carousel-desempenho": "PERFORMANCE",
-    "carousel-desempenho-desc":
-      '"Analyzes aircraft performance, calculating takeoff, landing and payload distances."',
-    "carousel-estruturas": "STRUCTURES",
-    "carousel-estruturas-desc":
-      '"Designs the fuselage and components to withstand flight loads with lightness and strength."',
-    "carousel-eletrica": "ELECTRICAL",
-    "carousel-eletrica-desc":
-      '"Handles all electronics, telemetry systems and data acquisition."',
-    "carousel-cargas": "LOADS AND AEROELASTICITY",
-    "carousel-cargas-desc":
-      '"Analyzes structural loads and the interaction between aerodynamic forces and structural flexibility."',
-    "carousel-marketing": "MARKETING",
-    "carousel-marketing-desc":
-      '"Manages the team image, sponsorship acquisition and project promotion."',
-    "carousel-prev": "Previous",
-    "carousel-next": "Next",
+    "area-aerodinamica": "AERODYNAMICS",
+    "area-aerodinamica-desc":
+      "Responsible for studying the forces of air on the aircraft, ensuring lift and efficiency.",
+    "area-estabilidade": "STABILITY AND CONTROL",
+    "area-estabilidade-desc":
+      "Ensures the aircraft is controllable and maintains a safe trajectory during flight.",
+    "area-desempenho": "PERFORMANCE",
+    "area-desempenho-desc":
+      "Analyzes aircraft performance, calculating takeoff, landing and payload distances.",
+    "area-estruturas": "STRUCTURES",
+    "area-estruturas-desc":
+      "Designs the fuselage and components to withstand flight loads with lightness and strength.",
+    "area-eletrica": "ELECTRICAL",
+    "area-eletrica-desc":
+      "Handles all electronics, telemetry systems and data acquisition.",
+    "area-cargas": "LOADS AND AEROELASTICITY",
+    "area-cargas-desc":
+      "Analyzes structural loads and the interaction between aerodynamic forces and structural flexibility.",
+    "area-marketing": "MARKETING",
+    "area-marketing-desc":
+      "Manages the team image, sponsorship acquisition and project promotion.",
     "trajetoria-titulo": "OUR JOURNEY",
     "trajetoria-lead": "The evolution of Urubus Aerodesign over the years",
     "timeline-2025-title": "SOME TITLE",
     "timeline-2025-desc":
-      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
     "timeline-2024-title": "SOME TITLE",
     "timeline-2024-desc":
-      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
     "timeline-2023-title": "SOME TITLE",
     "timeline-2023-desc":
-      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
     "timeline-2018-title": "TITLE",
     "timeline-2018-desc":
-      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
     "timeline-2016-title": "SOME TITLE",
     "timeline-2016-desc":
-      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
     "timeline-2014-title": "SOME TITLE",
     "timeline-2014-desc":
-      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
     "patro-titulo": "SPONSORS",
     "patro-lead": "Companies that make our flight possible",
     "patro-btn-parceiro": "BECOME A PARTNER",
@@ -326,8 +322,8 @@ function escondermenu() {
   );
 
   setTimeout(() => {
-    // Só esconde se o menu não tiver sido reaberto nesse meio tempo
-    if (!iconeMenu.classList.contains("ativo")) {
+    // Só esconde se o menu não tiver sido reaberto nesse meio tempo e ainda estiver no mobile
+    if (!iconeMenu.classList.contains("ativo") && window.innerWidth <= 630) {
       menuPrincipal.style.display = "none";
       menuPrincipal.classList.remove("animate__fadeOutRight");
     }
@@ -404,10 +400,10 @@ window.addEventListener("scroll", function() {
   }
 });
 
-// Respeitar prefers-reduced-motion: sem autoplay no carrossel
-if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const carouselAreas = document.getElementById("carouselAreas");
-  if (carouselAreas) {
-    carouselAreas.removeAttribute("data-bs-ride");
+// Atualiza o ano do rodapé automaticamente
+document.addEventListener("DOMContentLoaded", function () {
+  const anoAtual = document.getElementById("ano-atual");
+  if (anoAtual) {
+    anoAtual.textContent = new Date().getFullYear();
   }
-}
+});

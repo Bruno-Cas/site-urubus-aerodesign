@@ -1,48 +1,4 @@
 @media screen and (max-width: 768px) {
-  /* == CARROSSEL == */
-  .urubus-carousel-img {
-    height: 75vh !important;
-    object-fit: cover;
-  }
-
-  /* 2. Configuração da CAIXA DE TEXTO no celular */
-  .caption-urubus {
-    display: block !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-
-    position: absolute !important;
-    width: 90% !important;
-    left: 5% !important;
-    right: 5% !important;
-    bottom: 20px !important;
-
-    padding: 1rem !important;
-    margin: 0 !important;
-
-    background-color: #ffffff !important;
-    border: 4px solid #fce20d !important;
-    z-index: 100 !important;
-  }
-
-  /* 3. Ajuste das fontes para não estourarem a caixa */
-  .caption-urubus h3 {
-    font-size: 1.5rem !important;
-    margin-bottom: 5px !important;
-  }
-
-  /* 4. Ajuste das setas para não ficarem em cima do texto */
-  .carousel-control-prev,
-  .carousel-control-next {
-    height: 100% !important;
-    top: 0 !important;
-    bottom: 0 !important;
-    align-items: center !important;
-    padding-top: 0 !important;
-    width: 15% !important;
-    z-index: 20;
-  }
-
   /* --- RESPONSIVIDADE DA TIMELINE --- */
   /* Move a linha para a esquerda */
   .timeline-container::after {
@@ -67,7 +23,7 @@
   .timeline-item.right .timeline-content::before {
     left: -10px;
     border-width: 10px 10px 10px 0;
-    border-color: transparent #fce20d transparent transparent;
+    border-color: transparent var(--cor-amarela) transparent transparent;
   }
 
   /* Ajusta as bolinhas para a esquerda */
@@ -139,9 +95,9 @@
     position: absolute;
     right: 0;
     top: 50%;
-    color: black;
+    color: var(--cor-preta);
     font-size: 40px;
-    transition: all 0.3s ease-in-out;
+    transition: var(--transicao-suave);
   }
 
   header nav#nav-esq button#icone-menu ion-icon#menu {
@@ -162,22 +118,22 @@
   header nav#nav-esq button#icone-menu.ativo ion-icon#menuX {
     opacity: 1;
     transform: translateY(-50%) scale(1);
-    color: white;
+    color: var(--cor-branca);
   }
 
   header nav#nav-esq ul#menu-principal {
     display: none;
     flex-direction: column;
     align-items: center;
-    gap: 2.5rem;
+    gap: var(--espaco-xl);
     width: 100%;
     right: 0;
     height: 100vh;
     padding-top: 0.85rem;
     background: linear-gradient(
       to bottom,
-      rgba(20, 140, 252, 1),
-      rgba(252, 226, 13, 0.65)
+      rgba(var(--cor-azul-rgb), 1),
+      rgba(var(--cor-amarela-rgb), 0.65)
     );
     position: fixed;
     top: 85px;
@@ -199,7 +155,7 @@
   .chamada .chamada-subtitulo {
     font-size: 0.85rem !important;
     font-weight: 600;
-    padding: 0 1rem;
+    padding: 0 var(--espaco-sm);
   }
   body.no-scroll {
     overflow: hidden;
@@ -232,6 +188,6 @@
 @media screen and (max-width: 576px) {
   .sponsor-card {
     height: 140px;
-    padding: 15px;
+    padding: var(--espaco-sm);
   }
 }

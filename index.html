@@ -89,6 +89,7 @@
         <hr class="divisor-suave" />
       </nav>
 
+      <!-- TODO: foto real do avião ao fundo do hero com película clara (aguardando foto da equipe) -->
       <div class="chamada">
         <h1><img src="./images/homeUrubusLogo.png" alt="Urubus Aerodesign" /></h1>
         <p class="chamada-subtitulo" data-i18n="hero-subtitle">
@@ -102,29 +103,22 @@
       <section class="sobre" id="sobre">
         <div class="sobre-title">
           <div class="text-secondary text-center">
-            <div class="py-5 pb-0">
+            <div>
               <h2 class="display-4 fw-bold text-black mb-1 section-title" data-i18n="sobre-quem-somos">QUEM SOMOS</h2>
             </div>
           </div>
         </div>
 
         <div class="sobre-mestre">
-          <div class="container col-xxl-8 px-4 py-5 pb-5">
-            <div class="row flex-lg-row-reverse align-items-center g-5 py-5">
+          <div class="container col-xxl-8 px-4">
+            <div class="row flex-lg-row-reverse align-items-center g-5">
               <div class="col-10 col-sm-8 col-lg-6">
                 <img
                   src="./images/urubusfotomagnifica.jpg"
-                  class="card-img-top d-block mx-auto img-fluid"
-                  alt="Bootstrap Themes"
-                  style="
-                    max-width: 400px;
-                    width: 100%;
-                    border: 4px solid #fce20d;
-                    border-radius: 20px;
-                    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
-                  "
-                  width="500"
-                  height="350"
+                  class="card-img-top d-block mx-auto img-fluid sobre-foto"
+                  alt="Equipe Urubus Aerodesign"
+                  width="836"
+                  height="627"
                   loading="lazy"
                 />
               </div>
@@ -176,13 +170,8 @@
                         <div class="d-flex justify-content-center mt-3">
                           <a
                             href="#patro"
-                            class="btn btn-primary btn-lg text-black"
+                            class="btn btn-primary btn-lg text-black btn-patrocinadores"
                             data-i18n="sobre-btn-patroc"
-                            style="
-                              background: #fce20d;
-                              border: 0;
-                              font-family: &quot;Anton&quot;;
-                            "
                           >
                             Patrocinadores
                           </a>
@@ -198,7 +187,7 @@
       </section>
 
       <section class="equipe" id="equipe">
-        <div class="container py-5">
+        <div class="container">
           <div class="text-center mb-5">
             <h2 class="display-5 fw-bold text-black section-title" data-i18n="equipe-areas">ÁREAS</h2>
             <p class="lead text-black" data-i18n="equipe-lead">
@@ -206,178 +195,131 @@
             </p>
           </div>
 
-          <div
-            id="carouselAreas"
-            class="carousel slide carousel-fade shadow-lg rounded"
-            data-bs-ride="carousel"
-          >
-            <div class="carousel-indicators">
-              <button
-                type="button"
-                data-bs-target="#carouselAreas"
-                data-bs-slide-to="0"
-                class="active"
-                aria-current="true"
-              ></button>
-              <button
-                type="button"
-                data-bs-target="#carouselAreas"
-                data-bs-slide-to="1"
-              ></button>
-              <button
-                type="button"
-                data-bs-target="#carouselAreas"
-                data-bs-slide-to="2"
-              ></button>
-              <button
-                type="button"
-                data-bs-target="#carouselAreas"
-                data-bs-slide-to="3"
-              ></button>
-              <button
-                type="button"
-                data-bs-target="#carouselAreas"
-                data-bs-slide-to="4"
-              ></button>
-              <button
-                type="button"
-                data-bs-target="#carouselAreas"
-                data-bs-slide-to="5"
-              ></button>
-              <button
-                type="button"
-                data-bs-target="#carouselAreas"
-                data-bs-slide-to="6"
-              ></button>
-            </div>
-
-            <div class="carousel-inner rounded">
-              <div class="carousel-item active" data-bs-interval="4000">
+          <!-- Grade de cards das áreas — validar com a equipe (imagens ainda são placeholders) -->
+          <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 areas-grid">
+            <div class="col">
+              <article class="area-card h-100 shadow-sm">
                 <img
-                  src="https://picsum.photos/1200/600?random=1"
-                  class="d-block w-100 urubus-carousel-img"
+                  src="https://picsum.photos/600/340?random=1"
+                  class="area-card-img"
                   alt="Aerodinâmica"
+                  width="600"
+                  height="340"
+                  loading="lazy"
                 />
-                <div class="carousel-caption caption-urubus">
-                  <h3 class="h1 section-title" data-i18n="carousel-aerodinamica">AERODINÂMICA</h3>
-                  <p class="fs-5 mt-3 text-black" data-i18n="carousel-aerodinamica-desc">
-                    "Responsável pelo estudo das forças do ar sobre a
-                        aeronave, garantindo sustentação e eficiência."</p>
+                <div class="area-card-body">
+                  <h3 class="h4 section-title" data-i18n="area-aerodinamica">AERODINÂMICA</h3>
+                  <p data-i18n="area-aerodinamica-desc">Responsável pelo estudo das forças do ar sobre a aeronave, garantindo sustentação e eficiência.</p>
                 </div>
-              </div>
-
-              <div class="carousel-item" data-bs-interval="4000">
-                <img
-                  src="https://picsum.photos/1200/600?random=2"
-                  class="d-block w-100 urubus-carousel-img"
-                  alt="Estabilidade"
-                />
-                <div class="carousel-caption caption-urubus">
-                  <h3 class="h1 section-title" data-i18n="carousel-estabilidade">ESTABILIDADE E CONTROLE</h3>
-                  <p class="fs-5 mt-3 text-black" data-i18n="carousel-estabilidade-desc">
-                    "Garante que a aeronave seja controlável e mantenha uma
-                        trajetória segura durante o voo."</p>
-                </div>
-              </div>
-
-              <div class="carousel-item" data-bs-interval="4000">
-                <img
-                  src="https://picsum.photos/1200/600?random=3"
-                  class="d-block w-100 urubus-carousel-img"
-                  alt="Desempenho"
-                />
-                <div class="carousel-caption caption-urubus">
-                  <h3 class="h1 section-title" data-i18n="carousel-desempenho">DESEMPENHO</h3>
-                  <p class="fs-5 mt-3 text-black" data-i18n="carousel-desempenho-desc">
-                    "Analisa a performance da aeronave, calculando distâncias
-                        de decolagem, pouso e carga paga."</p>
-                </div>
-              </div>
-
-              <div class="carousel-item" data-bs-interval="4000">
-                <img
-                  src="https://picsum.photos/1200/600?random=4"
-                  class="d-block w-100 urubus-carousel-img"
-                  alt="Estruturas"
-                />
-                <div class="carousel-caption caption-urubus">
-                  <h3 class="h1 section-title" data-i18n="carousel-estruturas">ESTRUTURAS</h3>
-                  <p class="fs-5 mt-3 text-black" data-i18n="carousel-estruturas-desc">
-                    "Projeta a fuselagem e componentes para suportar as cargas
-                        de voo com leveza e resistência."</p>
-                </div>
-              </div>
-
-              <div class="carousel-item" data-bs-interval="4000">
-                <img
-                  src="https://picsum.photos/1200/600?random=5"
-                  class="d-block w-100 urubus-carousel-img"
-                  alt="Elétrica"
-                />
-                <div class="carousel-caption caption-urubus">
-                  <h3 class="h1 section-title" data-i18n="carousel-eletrica">ELÉTRICA</h3>
-                  <p class="fs-5 mt-3 text-black" data-i18n="carousel-eletrica-desc">
-                    "Cuida de toda a parte eletrônica, sistemas de telemetria
-                        e aquisição de dados."</p>
-                </div>
-              </div>
-              <div class="carousel-item" data-bs-interval="4000">
-                <img
-                  src="https://picsum.photos/1200/600?random=6"
-                  class="d-block w-100 urubus-carousel-img"
-                  alt="Cargas e Aeroelasticidade"
-                />
-                <div class="carousel-caption caption-urubus">
-                  <h3 class="h1 section-title" data-i18n="carousel-cargas">CARGAS E AEROELASTICIDADE</h3>
-                  <p class="fs-5 mt-3 text-black" data-i18n="carousel-cargas-desc">
-                    "Analisa os esforços estruturais e a interação entre as
-                        forças aerodinâmicas e a flexibilidade da estrutura."</p>
-                </div>
-              </div>
-
-              <div class="carousel-item" data-bs-interval="4000">
-                <img
-                  src="https://picsum.photos/1200/600?random=7"
-                  class="d-block w-100 urubus-carousel-img"
-                  alt="Marketing"
-                />
-                <div class="carousel-caption caption-urubus">
-                  <h3 class="h1 section-title" data-i18n="carousel-marketing">MARKETING</h3>
-                  <p class="fs-5 mt-3 text-black" data-i18n="carousel-marketing-desc">
-                    "Gerencia a imagem da equipe, captação de patrocínios e
-                        divulgação do projeto."</p>
-                </div>
-              </div>
+              </article>
             </div>
-            <button
-              class="carousel-control-prev"
-              type="button"
-              data-bs-target="#carouselAreas"
-              data-bs-slide="prev"
-            >
-              <span
-                class="carousel-control-prev-icon"
-                aria-hidden="true"
-              ></span>
-              <span class="visually-hidden" data-i18n="carousel-prev">Anterior</span>
-            </button>
-            <button
-              class="carousel-control-next"
-              type="button"
-              data-bs-target="#carouselAreas"
-              data-bs-slide="next"
-            >
-              <span
-                class="carousel-control-next-icon"
-                aria-hidden="true"
-              ></span>
-              <span class="visually-hidden" data-i18n="carousel-next">Próximo</span>
-            </button>
+
+            <div class="col">
+              <article class="area-card h-100 shadow-sm">
+                <img
+                  src="https://picsum.photos/600/340?random=2"
+                  class="area-card-img"
+                  alt="Estabilidade e Controle"
+                  width="600"
+                  height="340"
+                  loading="lazy"
+                />
+                <div class="area-card-body">
+                  <h3 class="h4 section-title" data-i18n="area-estabilidade">ESTABILIDADE E CONTROLE</h3>
+                  <p data-i18n="area-estabilidade-desc">Garante que a aeronave seja controlável e mantenha uma trajetória segura durante o voo.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="area-card h-100 shadow-sm">
+                <img
+                  src="https://picsum.photos/600/340?random=3"
+                  class="area-card-img"
+                  alt="Desempenho"
+                  width="600"
+                  height="340"
+                  loading="lazy"
+                />
+                <div class="area-card-body">
+                  <h3 class="h4 section-title" data-i18n="area-desempenho">DESEMPENHO</h3>
+                  <p data-i18n="area-desempenho-desc">Analisa a performance da aeronave, calculando distâncias de decolagem, pouso e carga paga.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="area-card h-100 shadow-sm">
+                <img
+                  src="https://picsum.photos/600/340?random=4"
+                  class="area-card-img"
+                  alt="Estruturas"
+                  width="600"
+                  height="340"
+                  loading="lazy"
+                />
+                <div class="area-card-body">
+                  <h3 class="h4 section-title" data-i18n="area-estruturas">ESTRUTURAS</h3>
+                  <p data-i18n="area-estruturas-desc">Projeta a fuselagem e componentes para suportar as cargas de voo com leveza e resistência.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="area-card h-100 shadow-sm">
+                <img
+                  src="https://picsum.photos/600/340?random=5"
+                  class="area-card-img"
+                  alt="Elétrica"
+                  width="600"
+                  height="340"
+                  loading="lazy"
+                />
+                <div class="area-card-body">
+                  <h3 class="h4 section-title" data-i18n="area-eletrica">ELÉTRICA</h3>
+                  <p data-i18n="area-eletrica-desc">Cuida de toda a parte eletrônica, sistemas de telemetria e aquisição de dados.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="area-card h-100 shadow-sm">
+                <img
+                  src="https://picsum.photos/600/340?random=6"
+                  class="area-card-img"
+                  alt="Cargas e Aeroelasticidade"
+                  width="600"
+                  height="340"
+                  loading="lazy"
+                />
+                <div class="area-card-body">
+                  <h3 class="h4 section-title" data-i18n="area-cargas">CARGAS E AEROELASTICIDADE</h3>
+                  <p data-i18n="area-cargas-desc">Analisa os esforços estruturais e a interação entre as forças aerodinâmicas e a flexibilidade da estrutura.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="area-card h-100 shadow-sm">
+                <img
+                  src="https://picsum.photos/600/340?random=7"
+                  class="area-card-img"
+                  alt="Marketing"
+                  width="600"
+                  height="340"
+                  loading="lazy"
+                />
+                <div class="area-card-body">
+                  <h3 class="h4 section-title" data-i18n="area-marketing">MARKETING</h3>
+                  <p data-i18n="area-marketing-desc">Gerencia a imagem da equipe, captação de patrocínios e divulgação do projeto.</p>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="trajetoria py-5" id="trajet">
+      <section class="trajetoria" id="trajet">
         <div class="container">
           <div class="text-center mb-5">
             <h2 class="display-5 fw-bold text-black section-title" data-i18n="trajetoria-titulo">NOSSA TRAJETÓRIA</h2>
@@ -391,10 +333,10 @@
               <div class="timeline-content shadow-sm">
                 <div class="date text">2025</div>
                 <h3 class="h1 section-title" data-i18n="timeline-2025-title">ALGUM TITULO</h3>
-                <p class="fs-5 mt-4 text-black mb-4" data-i18n="timeline-2025-desc">"Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                <p class="fs-5 mt-4 text-black mb-4" data-i18n="timeline-2025-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit,
                     sed do eiusmod tempor incididunt ut labore et dolore magna
                     aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                    ullamco laboris nisi ut aliquip ex ea commodo consequat."</p>
+                    ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
               </div>
             </div>
 
@@ -402,10 +344,10 @@
               <div class="timeline-content shadow-sm">
                 <div class="date">2024</div>
                 <h3 class="h1 section-title" data-i18n="timeline-2024-title">ALGUM TITULO</h3>
-                <p class="fs-5 mt-4 text-black mb-4" data-i18n="timeline-2024-desc">"Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                <p class="fs-5 mt-4 text-black mb-4" data-i18n="timeline-2024-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit,
                     sed do eiusmod tempor incididunt ut labore et dolore magna
                     aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                    ullamco laboris nisi ut aliquip ex ea commodo consequat."</p>
+                    ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
               </div>
             </div>
 
@@ -413,10 +355,10 @@
               <div class="timeline-content shadow-sm">
                 <div class="date">2023</div>
                 <h3 class="h1 section-title" data-i18n="timeline-2023-title">ALGUM TITULO</h3>
-                <p class="fs-5 mt-4 text-black mb-4" data-i18n="timeline-2023-desc">"Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                <p class="fs-5 mt-4 text-black mb-4" data-i18n="timeline-2023-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit,
                     sed do eiusmod tempor incididunt ut labore et dolore magna
                     aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                    ullamco laboris nisi ut aliquip ex ea commodo consequat."</p>
+                    ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
               </div>
             </div>
 
@@ -424,10 +366,10 @@
               <div class="timeline-content shadow-sm">
                 <div class="date">2018</div>
                 <h3 class="h1 section-title" data-i18n="timeline-2018-title">TITULO</h3>
-                <p class="fs-5 mt-4 text-black mb-4" data-i18n="timeline-2018-desc">"Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                <p class="fs-5 mt-4 text-black mb-4" data-i18n="timeline-2018-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit,
                     sed do eiusmod tempor incididunt ut labore et dolore magna
                     aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                    ullamco laboris nisi ut aliquip ex ea commodo consequat."</p>
+                    ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
               </div>
             </div>
 
@@ -435,10 +377,10 @@
               <div class="timeline-content shadow-sm">
                 <div class="date">2016</div>
                 <h3 class="h1 section-title" data-i18n="timeline-2016-title">ALGUM TITULO</h3>
-                <p class="fs-5 mt-4 text-black mb-4" data-i18n="timeline-2016-desc">"Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                <p class="fs-5 mt-4 text-black mb-4" data-i18n="timeline-2016-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit,
                     sed do eiusmod tempor incididunt ut labore et dolore magna
                     aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                    ullamco laboris nisi ut aliquip ex ea commodo consequat."</p>
+                    ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
               </div>
             </div>
 
@@ -446,17 +388,17 @@
               <div class="timeline-content shadow-sm">
                 <div class="date text">2014</div>
                 <h3 class="h1 section-title" data-i18n="timeline-2014-title">ALGUM TITULO</h3>
-                <p class="fs-5 mt-4 text-black mb-4" data-i18n="timeline-2014-desc">"Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                <p class="fs-5 mt-4 text-black mb-4" data-i18n="timeline-2014-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit,
                     sed do eiusmod tempor incididunt ut labore et dolore magna
                     aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                    ullamco laboris nisi ut aliquip ex ea commodo consequat."</p>
+                    ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="patro" class="py-5 mt-3 bg-white">
+      <section id="patro">
         <div class="container">
           <div class="text-center mb-5">
             <h2 class="display-5 fw-bold text-black section-title" data-i18n="patro-titulo">PATROCINADORES</h2>
@@ -576,14 +518,14 @@
           </div>
 
           <div class="text-center mt-5">
-            <div class="chamada" style="height: auto; margin-top: 0">
+            <div class="chamada chamada-parceiro">
               <a href="#contato" data-i18n="patro-btn-parceiro">SEJA UM PARCEIRO</a>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="contato" class="py-5">
+      <section id="contato">
         <div class="container">
           <div class="text-center mb-5">
             <h2 class="display-5 fw-bold text-black section-title" data-i18n="contato-titulo">FALE CONOSCO</h2>
@@ -650,19 +592,51 @@
       </section>
     </main>
 
-    <footer></footer>
-    <script src="./script/script.js"></script>
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <img
+          src="./images/headermenuUrubusPreto.png"
+          alt="Urubus Aerodesign"
+          class="footer-logo"
+          width="249"
+          height="85"
+          loading="lazy"
+        />
 
-    <script
-      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-      integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
-      integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
-      crossorigin="anonymous"
-    ></script>
+        <div class="social-links footer-social">
+          <a
+            href="https://www.instagram.com/urubus_aerodesign/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Instagram"
+            ><ion-icon name="logo-instagram" aria-hidden="true"></ion-icon
+          ></a>
+          <a
+            href="https://www.linkedin.com/company/urubusaerodesign/?originalSubdomain=br"
+            target="_blank"
+            rel="noopener"
+            aria-label="LinkedIn"
+            ><ion-icon name="logo-linkedin" aria-hidden="true"></ion-icon
+          ></a>
+          <a
+            href="https://www.youtube.com/@urubusaerodesign"
+            target="_blank"
+            rel="noopener"
+            aria-label="YouTube"
+            ><ion-icon name="logo-youtube" aria-hidden="true"></ion-icon
+          ></a>
+        </div>
+
+        <a href="mailto:urubusaerodesign@gmail.com" class="footer-email">
+          urubusaerodesign@gmail.com
+        </a>
+
+        <p class="footer-copyright">
+          © <span id="ano-atual">2026</span> Urubus Aerodesign
+        </p>
+      </div>
+    </footer>
+    <script src="./script/script.js"></script>
 
     <script src="https://unpkg.com/ionicons@5.0.0/dist/ionicons.js"></script>
 

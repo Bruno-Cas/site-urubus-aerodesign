@@ -10,28 +10,76 @@ Cores
 #FCE20D
 
 .anton-regular {
-  font-family: "Anton", sans-serif;
+  font-family: var(--fonte-titulo);
   font-weight: 400;
   font-style: normal;
 }
 .amiko-regular {
-  font-family: "Amiko", sans-serif;
+  font-family: var(--fonte-texto);
   font-weight: 400;
   font-style: normal;
 }
 
 .amiko-semibold {
-  font-family: "Amiko", sans-serif;
+  font-family: var(--fonte-texto);
   font-weight: 600;
   font-style: normal;
 }
 
 .amiko-bold {
-  font-family: "Amiko", sans-serif;
+  font-family: var(--fonte-texto);
   font-weight: 700;
   font-style: normal;
 }
 */
+:root {
+  /* Cores da identidade */
+  --cor-amarela: #fce20d;
+  --cor-amarela-hover: #fce748;
+  --cor-amarela-rgb: 252, 226, 13;
+  --cor-azul: #148cfc;
+  --cor-azul-escuro: #0b5fb5;
+  --cor-azul-rgb: 20, 140, 252;
+  --cor-preta: #000000;
+  --cor-branca: #ffffff;
+  --cor-texto-suave: #555555;
+  --cor-fundo: #ffffff;
+  --cor-fundo-cinza: #f4f5f7;
+
+  /* Tipografia */
+  --fonte-titulo: "Anton", sans-serif;
+  --fonte-texto: "Amiko", Arial, sans-serif;
+
+  /* Espaçamentos */
+  --espaco-xs: 0.5rem;
+  --espaco-sm: 1rem;
+  --espaco-md: 1.5rem;
+  --espaco-lg: 2rem;
+  --espaco-xl: 2.5rem;
+  --espaco-secao: clamp(3rem, 6vw, 5rem);
+
+  /* Raios */
+  --raio-xs: 3px;
+  --raio-sm: 10px;
+  --raio-md: 15px;
+  --raio-lg: 20px;
+  --raio-pill: 50px;
+
+  /* Bordas */
+  --borda-fina: 2px;
+  --borda-espessa: 3px;
+  --borda-media: 4px;
+
+  /* Sombras */
+  --sombra-dura: 2px 2px 0 var(--cor-preta);
+  --sombra-sm: 0 5px 15px rgba(0, 0, 0, 0.15);
+  --sombra-md: 0 10px 20px rgba(0, 0, 0, 0.15);
+
+  /* Transições */
+  --transicao-padrao: all 0.3s ease;
+  --transicao-suave: all 0.4s ease-in-out;
+}
+
 * {
   padding: 0;
   margin: 0;
@@ -60,55 +108,55 @@ html {
 @keyframes pulsarGlow {
   0% {
     /* Começa sem sombra, colado no botão */
-    box-shadow: 0 0 0 0 rgba(252, 226, 13, 0.8);
+    box-shadow: 0 0 0 0 rgba(var(--cor-amarela-rgb), 0.8);
   }
   70% {
     /* A sombra se expande (15px) e fica transparente */
-    box-shadow: 0 0 0 15px rgba(252, 226, 13, 0);
+    box-shadow: 0 0 0 15px rgba(var(--cor-amarela-rgb), 0);
   }
   100% {
     /* Reseta suavemente */
-    box-shadow: 0 0 0 0 rgba(252, 226, 13, 0);
+    box-shadow: 0 0 0 0 rgba(var(--cor-amarela-rgb), 0);
   }
 }
 
 h1 {
-  font-family: "Anton", sans-serif;
+  font-family: var(--fonte-titulo);
   font-weight: 400;
   font-style: normal;
 }
 
 h2 {
-  font-family: "Amiko", Arial, sans-serif;
+  font-family: var(--fonte-texto);
   font-weight: 400;
   font-style: normal;
 }
 
 h3 {
-  font-family: "Amiko", Arial, sans-serif;
+  font-family: var(--fonte-texto);
   font-weight: 400;
   font-style: normal;
 }
 
 /* Títulos que antes eram h1 e mantêm a fonte Anton */
 .section-title {
-  font-family: "Anton", sans-serif;
+  font-family: var(--fonte-titulo);
 }
 
 div.chamada a {
-  font-family: "Amiko", Arial, sans-serif;
+  font-family: var(--fonte-texto);
   font-weight: 700;
   font-size: max(16px, 1.8vw);
-  color: black;
+  color: var(--cor-preta);
 
   text-decoration: none;
   padding: 15px 50px;
-  border-radius: 50px;
-  border: 2px solid #fce20d;
-  margin-top: 2rem;
+  border-radius: var(--raio-pill);
+  border: var(--borda-fina) solid var(--cor-amarela);
+  margin-top: var(--espaco-lg);
   cursor: pointer;
 
-  background: #fce20d;
+  background: var(--cor-amarela);
   position: relative;
   z-index: 999;
 
@@ -126,9 +174,9 @@ div.chamada a::before {
   left: 0;
   width: 0%;
   height: 100%;
-  background-color: #fce748;
+  background-color: var(--cor-amarela-hover);
   z-index: -1;
-  border-radius: 50px;
+  border-radius: var(--raio-pill);
   overflow: hidden;
   transition: width 0.4s ease-in-out;
 }
@@ -139,8 +187,8 @@ div.chamada a:hover::before {
 div.chamada a:hover {
   opacity: 0.8;
   animation: none;
-  border-color: #fce748;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  border-color: var(--cor-amarela-hover);
+  box-shadow: var(--sombra-sm);
 }
 
 .chamada h1,
@@ -162,15 +210,15 @@ header {
 header nav#nav-esq {
   width: 100%;
   height: 85px;
-  background: #148cfc;
+  background: var(--cor-azul);
 
   display: flex;
   align-items: center;
-  padding: 0 2rem;
+  padding: 0 var(--espaco-lg);
 
   position: fixed;
   z-index: 1000;
-  transition: all 0.3s ease;
+  transition: var(--transicao-padrao);
   box-sizing: border-box;
 }
 
@@ -201,8 +249,8 @@ header nav#nav-esq button#icone-menu {
 
 header nav#nav-esq button#icone-menu ion-icon {
   font-size: 50px;
-  color: black;
-  margin-right: 2rem;
+  color: var(--cor-preta);
+  margin-right: var(--espaco-lg);
 }
 
 /* Menu in the center */
@@ -211,7 +259,7 @@ header nav#nav-esq ul#menu-principal {
   padding: 0;
   display: flex;
   align-items: center;
-  gap: 2.5rem;
+  gap: var(--espaco-xl);
   flex-shrink: 1;
   justify-content: center;
 }
@@ -223,47 +271,47 @@ header nav#nav-esq ul#menu-principal li {
 header nav#nav-esq ul#menu-principal li a {
   text-decoration: none;
   margin: 0;
-  color: black;
+  color: var(--cor-preta);
   font-size: 150%;
   text-align: center;
-  font-family: "Anton", sans-serif;
+  font-family: var(--fonte-titulo);
   transition: all 0.3s ease-out;
   white-space: nowrap;
 }
 header nav#nav-esq ul#menu-principal li a:hover {
-  border-bottom: 3px solid #fce20d;
-  color: #000;
+  border-bottom: var(--borda-espessa) solid var(--cor-amarela);
+  color: var(--cor-preta);
   transform: translateY(-2px);
 }
 
 /* Language selector on the right */
 #lang-selector {
   display: flex;
-  gap: 0.5rem;
+  gap: var(--espaco-xs);
   flex-shrink: 0;
   margin-left: auto; /* pushes language selector to the right */
 }
 
 #lang-selector .lang-btn {
   background: transparent;
-  border: 2px solid #fce20d;
-  color: black;
-  font-family: "Anton", sans-serif;
+  border: var(--borda-fina) solid var(--cor-amarela);
+  color: var(--cor-preta);
+  font-family: var(--fonte-titulo);
   font-size: 1.1rem;
   padding: 4px 12px;
-  border-radius: 20px;
+  border-radius: var(--raio-lg);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: var(--transicao-padrao);
 }
 
 #lang-selector .lang-btn.active {
-  background: #fce20d;
-  color: #000;
+  background: var(--cor-amarela);
+  color: var(--cor-preta);
   font-weight: bold;
 }
 
 #lang-selector .lang-btn:hover:not(.active) {
-  background: rgba(252, 226, 13, 0.15);
+  background: rgba(var(--cor-amarela-rgb), 0.15);
 }
 
 /* == CHAMADA == */
@@ -290,10 +338,10 @@ header div.chamada h1 img {
 }
 
 header div.chamada .chamada-subtitulo {
-  font-family: "Amiko", Arial, sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 1.2rem;
   font-weight: 500;
-  color: #000;
+  color: var(--cor-preta);
   max-width: 90vw;
   margin-top: 1.5rem;
   margin-bottom: 0.2rem;
@@ -301,35 +349,48 @@ header div.chamada .chamada-subtitulo {
 }
 
 /* == SOBRE == */
+main > section {
+  padding-top: var(--espaco-secao);
+  padding-bottom: var(--espaco-secao);
+}
+
+section.sobre,
+section.trajetoria,
+#contato {
+  background-color: var(--cor-fundo);
+}
+
+section.equipe,
+#patro {
+  background-color: var(--cor-fundo-cinza);
+}
+
 section.sobre {
   max-width: 100%;
-  padding-top: 60px;
-  padding-bottom: 30px;
-  margin-bottom: 20px;
   text-align: center;
 }
 
 section div.sobre-title h2 {
   font-size: max(50px, 1.5vw);
-  margin-bottom: 2rem;
+  margin-bottom: var(--espaco-lg);
 }
 
 section div.sobre-mestre h3 {
   font-size: max(50px, 1.5vw);
-  margin-bottom: 2rem;
+  margin-bottom: var(--espaco-lg);
 }
 
 #sobre .card {
-  border: 2px solid #fce20d;
-  border-radius: 15px;
-  border-width: 4px;
-  background-color: #fff;
-  transition: all 0.3s ease-in-out;
+  border: var(--borda-fina) solid var(--cor-amarela);
+  border-radius: var(--raio-md);
+  border-width: var(--borda-media);
+  background-color: var(--cor-branca);
+  transition: var(--transicao-suave);
 }
 
 #sobre .card:hover {
-  border-color: #148cfc;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+  border-color: var(--cor-azul);
+  box-shadow: var(--sombra-md) !important;
   transform: translateY(-5px);
 }
 
@@ -338,9 +399,9 @@ section div.sobre-mestre h3 {
   height: 4px;
   background-image: linear-gradient(
     to right,
-    rgba(252, 226, 13, 1),
-    rgba(252, 226, 13, 1),
-    rgba(252, 226, 13, 1)
+    rgba(var(--cor-amarela-rgb), 1),
+    rgba(var(--cor-amarela-rgb), 1),
+    rgba(var(--cor-amarela-rgb), 1)
   );
   width: 100%;
 
@@ -363,81 +424,57 @@ html {
   scroll-padding-top: 95px;
 }
 
-/* == EQUIPE == */
-.urubus-carousel-img {
-  height: 500px; /* Ajuste a altura conforme necessário */
-  object-fit: cover; /* Garante que a imagem preencha o espaço sem distorcer */
-  filter: brightness(
-    0.7
-  ); /* Escurece um pouco a imagem para o texto destacar */
+/* == EQUIPE / ÁREAS == */
+.areas-grid {
+  margin-bottom: 0;
 }
 
-.bg-dark-overlay {
-  background-color: rgba(0, 0, 0, 0.6); /* Preto com 60% de opacidade */
-  padding: 20px;
-  border-radius: 10px;
-  bottom: 40px; /* Sobe um pouco a legenda */
-}
-
-.caption-urubus {
-  position: absolute; /* ISSO FAZ O TEXTO FICAR SOBRE A IMAGEM */
-  z-index: 10; /* Garante que fique acima da imagem */
-  background-color: #ffffff;
-  border: 4px solid #fce20d;
-  border-radius: 15px;
-  padding: 1.5rem;
-  color: #000000;
-  bottom: 40px;
-  left: 10%;
-  right: 10%;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-  max-width: 800px;
-  margin: 0 auto;
-  text-align: center; /* Garante que o texto fique centralizado */
-}
-
-/* Estilo específico para o Título dentro da caixa branca */
-.caption-urubus h3 {
-  font-family: "Anton", sans-serif;
-  color: #000000; /* Título preto */
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-
-#carouselAreas {
-  border: 4px solid #fce20d; /* A borda amarela solicitada */
-  border-radius: 15px; /* Mantém o arredondamento */
-  overflow: hidden; /* Essencial: impede que a imagem "vaze" pelos cantos arredondados */
-  box-sizing: border-box; /* Garante que a borda conte no tamanho total */
-}
-.carousel-control-prev,
-.carousel-control-next {
-  width: 15%; /* Largura padrão do clique */
-  height: 100%; /* Altura total */
-  top: 0; /* Começa do topo */
-  bottom: 0;
-  background: none; /* Remove cores de fundo sólidas */
-  opacity: 1; /* Transparência padrão */
-  border: none; /* Sem bordas */
-  clip-path: none; /* Remove o recorte de triângulo */
+.area-card {
   display: flex;
-  align-items: center; /* Centraliza a seta verticalmente */
-  justify-content: center;
+  flex-direction: column;
+  background-color: var(--cor-branca);
+  border: var(--borda-media) solid var(--cor-amarela);
+  border-radius: var(--raio-md);
+  overflow: hidden;
+  transition: var(--transicao-padrao);
 }
 
-.carousel-control-prev-icon,
-.carousel-control-next-icon {
-  width: 3rem; /* Tamanho da seta */
-  height: 3rem;
-  filter: none !important;
+.area-card:hover {
+  border-color: var(--cor-azul);
+  transform: translateY(-5px);
+  box-shadow: var(--sombra-md) !important;
 }
 
-.carousel-control-prev-icon {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23148cfc'%3e%3cpath d='M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z'/%3e%3c/svg%3e") !important;
+.area-card-img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
 }
 
-.carousel-control-next-icon {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23148cfc'%3e%3cpath d='M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e") !important;
+.area-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.75rem;
+  padding: var(--espaco-md);
+  text-align: left;
+}
+
+.area-card-body h3 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  color: var(--cor-preta);
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.area-card-body p {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--cor-preta);
 }
 
 /* === TIMELINE TRAJETÓRIA === */
@@ -447,7 +484,7 @@ html {
   position: relative;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 0;
+  padding: var(--espaco-xl) 0;
 }
 
 /* A LINHA VERTICAL (Espinha dorsal) */
@@ -455,18 +492,18 @@ html {
   content: '';
   position: absolute;
   width: 6px;
-  background-color: #fce20d; /* Amarelo Urubus */
+  background-color: var(--cor-amarela); /* Amarelo Urubus */
   top: 0;
   bottom: 0;
   left: 50%;
   margin-left: -3px; /* Centraliza a linha */
-  border-radius: 3px;
+  border-radius: var(--raio-xs);
   z-index: 0;
 }
 
 /* Item da timeline (container invisível) */
 .timeline-item {
-  padding: 10px 40px;
+  padding: 10px var(--espaco-xl);
   position: relative;
   background-color: inherit;
   width: 50%; /* Ocupa metade da tela */
@@ -494,12 +531,12 @@ html {
   width: 25px;
   height: 25px;
   right: -13px; /* Ajuste para centralizar na linha */
-  background-color: #148cfc; /* Azul Urubus */
-  border: 4px solid #fce20d; /* Borda Amarela */
+  background-color: var(--cor-azul); /* Azul Urubus */
+  border: var(--borda-media) solid var(--cor-amarela); /* Borda Amarela */
   top: 20px;
   border-radius: 50%;
   z-index: 1;
-  transition: all 0.3s ease;
+  transition: var(--transicao-padrao);
 }
 
 /* Ajuste da bolinha para os itens da direita */
@@ -509,51 +546,51 @@ html {
 
 /* Efeito ao passar o mouse na bolinha */
 .timeline-item:hover::after {
-  background-color: #fce20d;
-  border-color: #148cfc;
+  background-color: var(--cor-amarela);
+  border-color: var(--cor-azul);
   transform: scale(1.3);
 }
 
 /* O CONTEÚDO (Caixa Branca) */
 .timeline-content {
-  padding: 20px 30px;
-  background-color: white;
+  padding: var(--espaco-lg) var(--espaco-xl);
+  background-color: var(--cor-branca);
   position: relative;
-  border-radius: 15px;
-  border: 2px solid #fce20d; /* Borda fina amarela */
+  border-radius: var(--raio-md);
+  border: var(--borda-fina) solid var(--cor-amarela); /* Borda fina amarela */
   transition: transform 0.3s ease;
 }
 
 .timeline-content:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
-  border-color: #148cfc;
+  box-shadow: var(--sombra-md) !important;
+  border-color: var(--cor-azul);
 }
 
 /* Data (Ano) */
 .timeline-content .date {
   display: inline-block;
-  background-color: #0b5fb5;
-  color: white;
+  background-color: var(--cor-azul-escuro);
+  color: var(--cor-branca);
   padding: 5px 15px;
-  border-radius: 20px;
-  font-family: "Anton", sans-serif;
+  border-radius: var(--raio-lg);
+  font-family: var(--fonte-titulo);
   font-size: 1.2rem;
   margin-bottom: 10px;
-  box-shadow: 2px 2px 0px #000;
+  box-shadow: var(--sombra-dura);
 }
 
 .timeline-content h3 {
-  font-family: "Anton", sans-serif;
-  color: #000;
+  font-family: var(--fonte-titulo);
+  color: var(--cor-preta);
   text-transform: uppercase;
   margin-top: 5px;
 }
 
 .timeline-content p {
   margin: 0;
-  color: #555;
-  font-family: "Amiko", sans-serif;
+  color: var(--cor-texto-suave);
+  font-family: var(--fonte-texto);
 }
 
 /* SETINHAS (Triângulo apontando para a linha) */
@@ -567,7 +604,7 @@ html {
   right: -10px;
   border: medium solid white;
   border-width: 10px 0 10px 10px;
-  border-color: transparent transparent transparent #fce20d;
+  border-color: transparent transparent transparent var(--cor-amarela);
 }
 
 .timeline-item.right .timeline-content::before {
@@ -580,7 +617,7 @@ html {
   left: -10px;
   border: medium solid white;
   border-width: 10px 10px 10px 0;
-  border-color: transparent #fce20d transparent transparent;
+  border-color: transparent var(--cor-amarela) transparent transparent;
 }
 
 .timeline-item {
@@ -603,30 +640,27 @@ html {
 
 /* === SEÇÃO PATROCINADORES === */
 
-#patro {
-  background-color: #f8f9fa; /* Um cinza bem clarinho para diferenciar do fundo branco */
-}
-
 /* O Cartão Branco */
 .sponsor-card {
-  background: white;
+  background: var(--cor-branca);
   height: 180px; /* Altura fixa para todos ficarem alinhados */
-  border-radius: 15px;
+  border-radius: var(--raio-md);
   display: flex;
   align-items: center; /* Centraliza verticalmente */
   justify-content: center; /* Centraliza horizontalmente */
-  padding: 20px;
-  border: 2px solid transparent; /* Borda invisível para não pular no hover */
-  transition: all 0.3s ease;
+  padding: var(--espaco-lg);
+  border: var(--borda-fina) solid transparent; /* Borda invisível para não pular no hover */
+  transition: var(--transicao-padrao);
   position: relative;
   overflow: hidden;
 }
 
-/* O Efeito Hover no Cartão */
-.sponsor-card:hover {
+/* O Efeito Hover/Focus no Cartão */
+.sponsor-card:hover,
+.sponsor-card:focus-within {
   transform: translateY(-5px); /* Sobe um pouquinho */
-  box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
-  border-color: #fce20d; /* Borda amarela ao passar o mouse */
+  box-shadow: var(--sombra-md) !important;
+  border-color: var(--cor-amarela); /* Borda amarela ao passar o mouse */
 }
 
 .sponsor-card a {
@@ -646,57 +680,60 @@ html {
   transition: all 0.4s ease;
 }
 
-/* Quando passa o mouse no cartão, o logo ganha cor */
-.sponsor-card:hover .sponsor-logo {
+/* Quando passa o mouse/foco no cartão, o logo ganha cor */
+.sponsor-card:hover .sponsor-logo,
+.sponsor-card:focus-within .sponsor-logo {
   filter: grayscale(0%);
   opacity: 1;
   transform: scale(1.1); /* Logo cresce levemente */
 }
 
-
-/* === SEÇÃO CONTATO (BALÃO ÚNICO) === */
-#contato {
-  background-color: #fff; 
+.sponsor-card a:focus-visible {
+  outline: 3px solid var(--cor-azul);
+  outline-offset: -3px;
+  border-radius: var(--raio-sm);
 }
 
+
+/* === SEÇÃO CONTATO (BALÃO ÚNICO) === */
 /* O Balão (Card) */
 .contact-card {
-  background: white;
-  padding: 50px 30px;
-  border-radius: 20px;
-  border: 3px solid #fce20d;
+  background: var(--cor-branca);
+  padding: var(--espaco-xl) var(--espaco-lg);
+  border-radius: var(--raio-lg);
+  border: var(--borda-espessa) solid var(--cor-amarela);
   position: relative;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .contact-card:hover {
   transform: translateY(-10px);
-  box-shadow: 0 15px 30px rgba(20, 140, 252, 1) !important;
+  box-shadow: 0 15px 30px rgba(var(--cor-azul-rgb), 1) !important;
 }
 
 .icon-wrapper ion-icon {
   font-size: 4rem;
-  color: #148cfc; /* Azul Urubus */
+  color: var(--cor-azul); /* Azul Urubus */
 }
 
 /* Título dentro do card */
 .contact-card h3 {
-  font-family: "Anton", sans-serif;
+  font-family: var(--fonte-titulo);
   text-transform: uppercase;
-  color: #000;
+  color: var(--cor-preta);
 }
 
 .contact-card p {
-  font-family: "Amiko", sans-serif;
+  font-family: var(--fonte-texto);
 }
 
 /* Link do E-mail */
 .email-link {
-  font-family: "Anton", sans-serif;
+  font-family: var(--fonte-titulo);
   font-size: 1.5rem;
-  color: #000;
+  color: var(--cor-preta);
   text-decoration: none;
-  background-image: linear-gradient(120deg, #fce20d 0%, #fce20d 100%);
+  background-image: linear-gradient(120deg, var(--cor-amarela) 0%, var(--cor-amarela) 100%);
   background-repeat: no-repeat;
   background-size: 100% 0.2em; /* Sublinhado grosso amarelo */
   background-position: 0 88%;
@@ -706,14 +743,14 @@ html {
 
 .email-link:hover {
   background-size: 100% 88%; /* O amarelo sobe e preenche o texto */
-  color: #000;
+  color: var(--cor-preta);
 }
 
 /* Linha divisória pequena */
 .divider-mini {
   height: 2px;
   width: 50px;
-  background-color: #148cfc;
+  background-color: var(--cor-azul);
   margin: 0 auto; /* Centraliza */
 }
 
@@ -721,13 +758,13 @@ html {
 .social-links a {
   display: inline-block;
   margin: 0 10px;
-  color: #000;
+  color: var(--cor-preta);
   font-size: 2rem;
   transition: color 0.3s ease;
 }
 
 .social-links a:hover {
-  color: #148cfc; 
+  color: var(--cor-azul); 
 }
 
 /* ==== ENTRANCE ANIMATION (preloader) ==== */
@@ -735,7 +772,7 @@ html {
 #entrance-overlay {
   position: fixed;
   inset: 0;
-  background: #fff;
+  background: var(--cor-branca);
   z-index: 10000;
   display: none;
   flex-direction: column;
@@ -868,6 +905,108 @@ header div.chamada .chamada-subtitulo {
 }
 
 
+/* ==== SOBRE (foto e botão) ==== */
+.sobre-foto {
+  max-width: 400px;
+  width: 100%;
+  height: auto;
+  border: var(--borda-media) solid var(--cor-amarela);
+  border-radius: var(--raio-lg);
+  box-shadow: var(--sombra-md);
+}
+
+.btn-patrocinadores {
+  background: var(--cor-amarela);
+  border: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+}
+
+.btn-patrocinadores:hover,
+.btn-patrocinadores:focus-visible {
+  background: var(--cor-amarela-hover);
+  color: var(--cor-preta);
+}
+
+#patro .chamada,
+.chamada-parceiro {
+  height: auto;
+  margin-top: 0;
+}
+
+/* ==== RODAPÉ ==== */
+.site-footer {
+  background-color: var(--cor-azul);
+  border-top: var(--borda-media) solid var(--cor-amarela);
+  color: var(--cor-preta);
+  padding-top: var(--espaco-xl);
+  padding-bottom: var(--espaco-xl);
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-md);
+  text-align: center;
+}
+
+.footer-logo {
+  display: block;
+  width: 150px;
+  height: auto;
+}
+
+.footer-social {
+  display: flex;
+  justify-content: center;
+  gap: var(--espaco-sm);
+}
+
+.footer-social a {
+  margin: 0;
+  font-size: 1.8rem;
+  color: var(--cor-preta);
+}
+
+.footer-social a:hover {
+  color: var(--cor-branca);
+}
+
+.footer-email {
+  font-family: var(--fonte-titulo);
+  color: var(--cor-preta);
+  text-decoration: none;
+  border-bottom: var(--borda-fina) solid var(--cor-amarela);
+  word-break: break-all;
+}
+
+.footer-email:hover,
+.footer-email:focus-visible {
+  background-color: var(--cor-amarela);
+  color: var(--cor-preta);
+}
+
+.footer-copyright {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  color: var(--cor-preta);
+}
+
+/* ==== FOCO VISÍVEL ==== */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--cor-preta);
+  outline-offset: 3px;
+}
+
+/* ==== RESPONSIVO (rodapé e cards) ==== */
+@media screen and (max-width: 768px) {
+  .area-card-img {
+    height: 170px;
+  }
+}
+
 /* ==== REDUCED MOTION ==== */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -892,7 +1031,4 @@ header div.chamada .chamada-subtitulo {
     visibility: visible;
   }
 
-  .carousel-item {
-    transition: none !important;
-  }
 }
