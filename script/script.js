@@ -7,23 +7,10 @@
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  let alreadyShown = false;
-  try {
-    alreadyShown = sessionStorage.getItem("urubus-entrance") === "1";
-  } catch (e) {
-    // sessionStorage indisponível
-  }
-
-  // Só exibe na primeira visita da sessão (e nunca com reduced motion)
-  if (alreadyShown || reduceMotion) {
+  // Exibe em todo carregamento, exceto com reduced motion ativo
+  if (reduceMotion) {
     overlay.remove();
     return;
-  }
-
-  try {
-    sessionStorage.setItem("urubus-entrance", "1");
-  } catch (e) {
-    // sessionStorage indisponível
   }
 
   // Sem JS o site visível: esconder conteúdo e exibir overlay só via JS
@@ -65,7 +52,7 @@
 
   intervalId = setInterval(createWindLine, windDensity);
 
-  // No máximo ~1s de entrada, contado a partir do DOMContentLoaded
+  // No máximo ~2s de entrada, contado a partir do DOMContentLoaded
   function revealSite() {
     clearInterval(intervalId);
 
@@ -83,10 +70,10 @@
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
-      setTimeout(revealSite, 1000);
+      setTimeout(revealSite, 2000);
     });
   } else {
-    setTimeout(revealSite, 1000);
+    setTimeout(revealSite, 2000);
   }
 })();
 
