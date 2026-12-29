@@ -1,47 +1,4 @@
-@media screen and (max-width: 768px) {
-  /* --- RESPONSIVIDADE DA TIMELINE --- */
-  /* Move a linha para a esquerda */
-  .timeline-container::after {
-    left: 31px;
-  }
-
-  /* Itens ocupam largura total */
-  .timeline-item {
-    width: 100%;
-    padding-left: 70px;
-    padding-right: 25px;
-  }
-
-  /* Reseta posicionamento left/right */
-  .timeline-item.left,
-  .timeline-item.right {
-    left: 0;
-  }
-
-  /* Ajusta setas para apontarem sempre para a esquerda */
-  .timeline-item.left .timeline-content::before,
-  .timeline-item.right .timeline-content::before {
-    left: -10px;
-    border-width: 10px 10px 10px 0;
-    border-color: transparent var(--cor-amarela) transparent transparent;
-  }
-
-  /* Ajusta as bolinhas para a esquerda */
-  .timeline-item.left::after,
-  .timeline-item.right::after {
-    left: 18px;
-  }
-  .timeline-item.left,
-  .timeline-item.right {
-    transform: translateX(-30px);
-  }
-
-  .timeline-item.visible {
-    transform: translateX(0);
-  }
-}
-
-@media screen and (max-width: 630px) {
+@media screen and (max-width: 1024px) {
   header nav#nav-esq {
     display: flex;
     width: 100%;
@@ -128,8 +85,10 @@
     gap: var(--espaco-xl);
     width: 100%;
     right: 0;
-    height: 100vh;
+    height: calc(100dvh - 85px);
+    overflow-y: auto;
     padding-top: 0.85rem;
+    padding-bottom: 5.5rem;
     background: linear-gradient(
       to bottom,
       rgba(var(--cor-azul-rgb), 1),
@@ -147,6 +106,56 @@
     text-align: center;
   }
 
+  body.no-scroll {
+    overflow: hidden;
+    height: 100vh;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  /* --- RESPONSIVIDADE DA TIMELINE --- */
+  /* Move a linha para a esquerda */
+  .timeline-container::after {
+    left: 31px;
+  }
+
+  /* Itens ocupam largura total */
+  .timeline-item {
+    width: 100%;
+    padding-left: 70px;
+    padding-right: 25px;
+  }
+
+  /* Reseta posicionamento left/right */
+  .timeline-item.left,
+  .timeline-item.right {
+    left: 0;
+  }
+
+  /* Ajusta setas para apontarem sempre para a esquerda */
+  .timeline-item.left .timeline-content::before,
+  .timeline-item.right .timeline-content::before {
+    left: -10px;
+    border-width: 10px 10px 10px 0;
+    border-color: transparent var(--cor-amarela) transparent transparent;
+  }
+
+  /* Ajusta as bolinhas para a esquerda */
+  .timeline-item.left::after,
+  .timeline-item.right::after {
+    left: 18px;
+  }
+  .timeline-item.left,
+  .timeline-item.right {
+    transform: translateX(-30px);
+  }
+
+  .timeline-item.visible {
+    transform: translateX(0);
+  }
+}
+
+@media screen and (max-width: 630px) {
   .chamada h1 img {
     width: 225px !important;
     height: auto;
@@ -156,10 +165,6 @@
     font-size: 0.85rem !important;
     font-weight: 600;
     padding: 0 var(--espaco-sm);
-  }
-  body.no-scroll {
-    overflow: hidden;
-    height: 100vh;
   }
 
   /*== SOBRE ==*/

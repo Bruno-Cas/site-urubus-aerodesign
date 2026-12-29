@@ -278,6 +278,7 @@ const iconeMenu = document.querySelector("header nav#nav-esq button#icone-menu")
 const menuPrincipal = document.querySelector(
   "header nav#nav-esq ul#menu-principal"
 );
+const MOBILE_MENU_BREAKPOINT = 1024;
 
 function mostramenu() {
   if (!iconeMenu || !menuPrincipal) return;
@@ -310,7 +311,7 @@ function escondermenu() {
 
   setTimeout(() => {
     // Só esconde se o menu não tiver sido reaberto nesse meio tempo e ainda estiver no mobile
-    if (!iconeMenu.classList.contains("ativo") && window.innerWidth <= 630) {
+    if (!iconeMenu.classList.contains("ativo") && window.innerWidth <= MOBILE_MENU_BREAKPOINT) {
       menuPrincipal.style.display = "none";
       menuPrincipal.classList.remove("animate__fadeOutRight");
     }
@@ -348,16 +349,16 @@ document
   .querySelectorAll("header nav#nav-esq ul#menu-principal li a")
   .forEach(function (link) {
     link.addEventListener("click", function () {
-      // Verifica se a tela é pequena (mobile)
-      if (window.innerWidth <= 630) {
+      // Verifica se a tela está no breakpoint do menu mobile
+      if (window.innerWidth <= MOBILE_MENU_BREAKPOINT) {
         escondermenu();
       }
     });
   });
 
 window.addEventListener("resize", function () {
-  if (window.innerWidth > 630 && menuPrincipal && iconeMenu) {
-    // Se a tela for maior que 630px, remove o display: flex/none e as animações
+  if (window.innerWidth > MOBILE_MENU_BREAKPOINT && menuPrincipal && iconeMenu) {
+    // Se a tela for maior que 1024px, remove o display: flex/none e as animações
     menuPrincipal.style.display = "";
     menuPrincipal.classList.remove(
       "animate__animated",
