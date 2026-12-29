@@ -84,6 +84,17 @@ h2 {
   font-style: normal;
 }
 
+h3 {
+  font-family: "Amiko", Arial, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Títulos que antes eram h1 e mantêm a fonte Anton */
+.section-title {
+  font-family: "Anton", sans-serif;
+}
+
 div.chamada a {
   font-family: "Amiko", Arial, sans-serif;
   font-weight: 700;
@@ -133,7 +144,7 @@ div.chamada a:hover {
 }
 
 .chamada h1,
-.chamada h2 {
+.chamada .chamada-subtitulo {
   position: relative;
   z-index: 2;
 }
@@ -180,16 +191,15 @@ header nav#nav-esq div#logo img {
 }
 
 /* Hamburger menu — hidden on desktop, shown only on mobile via mobile.css */
-header nav#nav-esq ul#icone-menu {
+header nav#nav-esq button#icone-menu {
   display: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
 }
 
-header nav#nav-esq ul#icone-menu li {
-  list-style: none;
-  margin: 0;
-}
-
-header nav#nav-esq ul#icone-menu li ion-icon {
+header nav#nav-esq button#icone-menu ion-icon {
   font-size: 50px;
   color: black;
   margin-right: 2rem;
@@ -221,10 +231,8 @@ header nav#nav-esq ul#menu-principal li a {
   white-space: nowrap;
 }
 header nav#nav-esq ul#menu-principal li a:hover {
-  border-bottom: 1px solid #fce20d;
-  opacity: 0.9;
-  color: #fce20d;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  border-bottom: 3px solid #fce20d;
+  color: #000;
   transform: translateY(-2px);
 }
 
@@ -281,7 +289,8 @@ header div.chamada h1 img {
   animation: flutuarSuave 7s ease-in-out infinite;
 }
 
-header div.chamada h2 {
+header div.chamada .chamada-subtitulo {
+  font-family: "Amiko", Arial, sans-serif;
   font-size: 1.2rem;
   font-weight: 500;
   color: #000;
@@ -300,20 +309,12 @@ section.sobre {
   text-align: center;
 }
 
-section div.sobre-title h1 {
+section div.sobre-title h2 {
   font-size: max(50px, 1.5vw);
   margin-bottom: 2rem;
 }
 
-section #sobre-box-title h1 {
-  font-size: max(50px, 1.5vw);
-  margin-bottom: 2rem;
-}
-
-#texto-sobre h2 {
-  font-size: max(10px, 1.5vw);
-}
-section div.sobre-mestre h1 {
+section div.sobre-mestre h3 {
   font-size: max(50px, 1.5vw);
   margin-bottom: 2rem;
 }
@@ -396,16 +397,8 @@ html {
 }
 
 /* Estilo específico para o Título dentro da caixa branca */
-.caption-urubus h1 {
+.caption-urubus h3 {
   font-family: "Anton", sans-serif;
-  color: #000000; /* Título preto */
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-.caption-urubus h2 {
-  font-family: "Amiko", Arial, sans-serif;
-  font-weight: 400;
-  font-style: normal;
   color: #000000; /* Título preto */
   text-transform: uppercase;
   margin-bottom: 10px;
@@ -540,7 +533,7 @@ html {
 /* Data (Ano) */
 .timeline-content .date {
   display: inline-block;
-  background-color: #148cfc;
+  background-color: #0b5fb5;
   color: white;
   padding: 5px 15px;
   border-radius: 20px;
@@ -550,7 +543,7 @@ html {
   box-shadow: 2px 2px 0px #000;
 }
 
-.timeline-content h1 {
+.timeline-content h3 {
   font-family: "Anton", sans-serif;
   color: #000;
   text-transform: uppercase;
@@ -687,7 +680,7 @@ html {
 }
 
 /* Título dentro do card */
-.contact-card h2 {
+.contact-card h3 {
   font-family: "Anton", sans-serif;
   text-transform: uppercase;
   color: #000;
@@ -761,7 +754,7 @@ html {
   pointer-events: none;
 }
 
-.entrance-logo h1 img {
+.entrance-logo img {
   width: 380px;
   max-width: 85vw;
   height: auto;
@@ -854,17 +847,52 @@ h2 {
   overflow-wrap: break-word;
 }
 
-.caption-urubus h1,
-.caption-urubus h2 {
+h3 {
+  line-height: 1.3;
+  letter-spacing: 0.3px;
+  overflow-wrap: break-word;
+}
+
+.caption-urubus h3 {
   line-height: 1.2;
   letter-spacing: 0.4px;
 }
 
-.timeline-content h1 {
+.timeline-content h3 {
   line-height: 1.1;
   letter-spacing: 0.5px;
 }
 
-header div.chamada h2 {
+header div.chamada .chamada-subtitulo {
   line-height: 1.6;
+}
+
+
+/* ==== REDUCED MOTION ==== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  header div.chamada h1 img,
+  .entrance-logo img {
+    animation: none;
+  }
+
+  div.chamada a {
+    animation: none;
+  }
+
+  .timeline-item {
+    transition: none;
+  }
+
+  .content-hidden {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .carousel-item {
+    transition: none !important;
+  }
 }

@@ -291,7 +291,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 // função mobile (JS puro)
-const iconeMenu = document.querySelector("header nav#nav-esq ul#icone-menu");
+const iconeMenu = document.querySelector("header nav#nav-esq button#icone-menu");
 const menuPrincipal = document.querySelector(
   "header nav#nav-esq ul#menu-principal"
 );
@@ -308,8 +308,10 @@ function mostramenu() {
   );
   menuPrincipal.style.display = "flex";
 
-  // Adiciona a classe 'ativo' no pai dos ícones para disparar o CSS
+  // Adiciona a classe 'ativo' no botão para disparar o CSS e atualiza ARIA
   iconeMenu.classList.add("ativo");
+  iconeMenu.setAttribute("aria-expanded", "true");
+  iconeMenu.setAttribute("aria-label", "Fechar menu");
   document.body.classList.add("no-scroll");
 }
 
@@ -324,12 +326,17 @@ function escondermenu() {
   );
 
   setTimeout(() => {
-    menuPrincipal.style.display = "none";
-    menuPrincipal.classList.remove("animate__fadeOutRight");
+    // Só esconde se o menu não tiver sido reaberto nesse meio tempo
+    if (!iconeMenu.classList.contains("ativo")) {
+      menuPrincipal.style.display = "none";
+      menuPrincipal.classList.remove("animate__fadeOutRight");
+    }
   }, 500);
 
   // Remove a classe 'ativo' para os ícones voltarem ao normal
   iconeMenu.classList.remove("ativo");
+  iconeMenu.setAttribute("aria-expanded", "false");
+  iconeMenu.setAttribute("aria-label", "Abrir menu");
   document.body.classList.remove("no-scroll");
 }
 
@@ -342,6 +349,17 @@ if (iconeMenu) {
     }
   });
 }
+
+// Fecha o menu mobile com a tecla Esc
+document.addEventListener("keydown", function (event) {
+  if (
+    event.key === "Escape" &&
+    iconeMenu &&
+    iconeMenu.classList.contains("ativo")
+  ) {
+    escondermenu();
+  }
+});
 
 document
   .querySelectorAll("header nav#nav-esq ul#menu-principal li a")
@@ -366,6 +384,8 @@ window.addEventListener("resize", function () {
 
     // Reseta o estado do menu hamburguer
     iconeMenu.classList.remove("ativo");
+    iconeMenu.setAttribute("aria-expanded", "false");
+    iconeMenu.setAttribute("aria-label", "Abrir menu");
     document.body.classList.remove("no-scroll");
   }
 });
@@ -383,3 +403,11 @@ window.addEventListener("scroll", function() {
     divisor.classList.remove("ativo");
   }
 });
+
+// Respeitar prefers-reduced-motion: sem autoplay no carrossel
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const carouselAreas = document.getElementById("carouselAreas");
+  if (carouselAreas) {
+    carouselAreas.removeAttribute("data-bs-ride");
+  }
+}

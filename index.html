@@ -4,6 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Urubus Aerodesign</title>
+    <meta
+      name="description"
+      content="Equipe de Aerodesign da Universidade Estadual de Campinas (Unicamp). Desenvolvemos aeronaves radiocontroladas para a competição SAE Brasil AeroDesign."
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Urubus Aerodesign" />
+    <meta
+      property="og:description"
+      content="Equipe de Aerodesign da Universidade Estadual de Campinas (Unicamp). Desenvolvemos aeronaves radiocontroladas para a competição SAE Brasil AeroDesign."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <!-- TODO: canonical, og:url e og:image com URL absoluta (perguntar à equipe) -->
 
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
@@ -40,7 +54,7 @@
     <div id="entrance-overlay">
       <div id="entrance-wind"></div>
       <div class="entrance-logo">
-        <h1><img src="./images/homeUrubusLogo.png" alt="logoHome" /></h1>
+        <img src="./images/homeUrubusLogo.png" alt="Urubus Aerodesign" />
       </div>
     </div>
     <header id="home">
@@ -48,10 +62,16 @@
         <div id="logo">
           <img src="./images/headermenuUrubusPreto.png" alt="logo" />
         </div>
-        <ul id="icone-menu">
-          <li id="menu"><ion-icon name="menu-outline"></ion-icon></li>
-          <li id="menuX"><ion-icon name="close-outline"></ion-icon></li>
-        </ul>
+        <button
+          id="icone-menu"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="menu-principal"
+        >
+          <ion-icon id="menu" name="menu-outline" aria-hidden="true"></ion-icon>
+          <ion-icon id="menuX" name="close-outline" aria-hidden="true"></ion-icon>
+        </button>
 
         <ul id="menu-principal">
           <li><a href="#home" data-i18n="nav-home">HOME</a></li>
@@ -70,9 +90,11 @@
       </nav>
 
       <div class="chamada">
-        <h1><img src="./images/homeUrubusLogo.png" alt="logoHome" /></h1>
-        <h2 data-i18n="hero-subtitle">Equipe de Aerodesign da Universidade Estadual de Campinas</h2>
-        <h1><a href="#sobre" data-i18n="hero-cta">CONHEÇA NOSSA EQUIPE</a></h1>
+        <h1><img src="./images/homeUrubusLogo.png" alt="Urubus Aerodesign" /></h1>
+        <p class="chamada-subtitulo" data-i18n="hero-subtitle">
+          Equipe de Aerodesign da Universidade Estadual de Campinas
+        </p>
+        <a href="#sobre" class="chamada-cta" data-i18n="hero-cta">CONHEÇA NOSSA EQUIPE</a>
       </div>
     </header>
 
@@ -81,7 +103,7 @@
         <div class="sobre-title">
           <div class="text-secondary text-center">
             <div class="py-5 pb-0">
-              <h1 class="display-4 fw-bold text-black mb-1" data-i18n="sobre-quem-somos">QUEM SOMOS</h1>
+              <h2 class="display-4 fw-bold text-black mb-1 section-title" data-i18n="sobre-quem-somos">QUEM SOMOS</h2>
             </div>
           </div>
         </div>
@@ -107,13 +129,13 @@
                 />
               </div>
               <div class="col-lg-6" id="texto-sobre">
-                <h1
-                  class="display-5 fw-bold text-body-emphasis lh-1 mb-2 text-center"
+                <h3
+                  class="display-5 fw-bold text-body-emphasis lh-1 mb-2 text-center section-title"
                   id="sobre-box-title"
                   data-i18n="sobre-a-equipe"
                 >
                   A EQUIPE
-                </h1>
+                </h3>
                 <p class="fs-5 mt-4 text-black mb-4" data-i18n="sobre-fundada">Fundada em 2002, a Urubus Aerodesign é uma equipe extracurricular focada no
                   desenvolvimento de aeromodelos competitivos. Administrada por alunos de diversos institutos da Universidade Estadual
                   de Campinas (Unicamp), a equipe atua em todas as etapas da criação de uma aeronave radiocontrolada:
@@ -125,9 +147,9 @@
                   <div class="col-12">
                     <div class="card h-100 shadow-sm">
                       <div class="card-body">
-                        <h1 class="card-title text-black mb-1" id="cartao1" data-i18n="sobre-card1-title">
+                        <h3 class="card-title text-black mb-1 section-title" id="cartao1" data-i18n="sobre-card1-title">
                           Valores e missão
-                        </h1>
+                        </h3>
                         <p class="fs-5 text-black" data-i18n="sobre-card1-desc">
                           Nossa missão é desenvolver aeronaves de alto desempenho com inovação, excelência técnica e trabalho em equipe, representando a Unicamp com orgulho na competição SAE Brasil AeroDesign. Visamos ser referência em aerodesign universitário, unindo conhecimento teórico e prática de voo.
                         </p>
@@ -141,13 +163,13 @@
                   <div class="col-md-8 mx-auto">
                     <div class="card h-100 shadow-sm">
                       <div class="card-body">
-                        <h1
-                          class="card-title text-black fs-1 mb-1"
+                        <h3
+                          class="card-title text-black fs-1 mb-1 section-title"
                           id="cartao3"
                           data-i18n="sobre-card3-title"
                         >
                           Não caminhamos sozinhos
-                        </h1>
+                        </h3>
                         <p class="fs-5 text-black" data-i18n="sobre-card3-desc">
                           Nossas conquistas são possíveis apenas pelo apoio de nossos patrocinadores.
                         </p>
@@ -178,7 +200,7 @@
       <section class="equipe" id="equipe">
         <div class="container py-5">
           <div class="text-center mb-5">
-            <h1 class="display-5 fw-bold text-black" data-i18n="equipe-areas">ÁREAS</h1>
+            <h2 class="display-5 fw-bold text-black section-title" data-i18n="equipe-areas">ÁREAS</h2>
             <p class="lead text-black" data-i18n="equipe-lead">
               Conheça os departamentos técnicos da Urubus Aerodesign
             </p>
@@ -237,7 +259,7 @@
                   alt="Aerodinâmica"
                 />
                 <div class="carousel-caption caption-urubus">
-                  <h1 data-i18n="carousel-aerodinamica">AERODINÂMICA</h1>
+                  <h3 class="h1 section-title" data-i18n="carousel-aerodinamica">AERODINÂMICA</h3>
                   <p class="fs-5 mt-3 text-black" data-i18n="carousel-aerodinamica-desc">
                     "Responsável pelo estudo das forças do ar sobre a
                         aeronave, garantindo sustentação e eficiência."</p>
@@ -251,7 +273,7 @@
                   alt="Estabilidade"
                 />
                 <div class="carousel-caption caption-urubus">
-                  <h1 data-i18n="carousel-estabilidade">ESTABILIDADE E CONTROLE</h1>
+                  <h3 class="h1 section-title" data-i18n="carousel-estabilidade">ESTABILIDADE E CONTROLE</h3>
                   <p class="fs-5 mt-3 text-black" data-i18n="carousel-estabilidade-desc">
                     "Garante que a aeronave seja controlável e mantenha uma
                         trajetória segura durante o voo."</p>
@@ -265,7 +287,7 @@
                   alt="Desempenho"
                 />
                 <div class="carousel-caption caption-urubus">
-                  <h1 data-i18n="carousel-desempenho">DESEMPENHO</h1>
+                  <h3 class="h1 section-title" data-i18n="carousel-desempenho">DESEMPENHO</h3>
                   <p class="fs-5 mt-3 text-black" data-i18n="carousel-desempenho-desc">
                     "Analisa a performance da aeronave, calculando distâncias
                         de decolagem, pouso e carga paga."</p>
@@ -279,7 +301,7 @@
                   alt="Estruturas"
                 />
                 <div class="carousel-caption caption-urubus">
-                  <h1 data-i18n="carousel-estruturas">ESTRUTURAS</h1>
+                  <h3 class="h1 section-title" data-i18n="carousel-estruturas">ESTRUTURAS</h3>
                   <p class="fs-5 mt-3 text-black" data-i18n="carousel-estruturas-desc">
                     "Projeta a fuselagem e componentes para suportar as cargas
                         de voo com leveza e resistência."</p>
@@ -293,7 +315,7 @@
                   alt="Elétrica"
                 />
                 <div class="carousel-caption caption-urubus">
-                  <h1 data-i18n="carousel-eletrica">ELÉTRICA</h1>
+                  <h3 class="h1 section-title" data-i18n="carousel-eletrica">ELÉTRICA</h3>
                   <p class="fs-5 mt-3 text-black" data-i18n="carousel-eletrica-desc">
                     "Cuida de toda a parte eletrônica, sistemas de telemetria
                         e aquisição de dados."</p>
@@ -306,7 +328,7 @@
                   alt="Cargas e Aeroelasticidade"
                 />
                 <div class="carousel-caption caption-urubus">
-                  <h1 data-i18n="carousel-cargas">CARGAS E AEROELASTICIDADE</h1>
+                  <h3 class="h1 section-title" data-i18n="carousel-cargas">CARGAS E AEROELASTICIDADE</h3>
                   <p class="fs-5 mt-3 text-black" data-i18n="carousel-cargas-desc">
                     "Analisa os esforços estruturais e a interação entre as
                         forças aerodinâmicas e a flexibilidade da estrutura."</p>
@@ -320,7 +342,7 @@
                   alt="Marketing"
                 />
                 <div class="carousel-caption caption-urubus">
-                  <h1 data-i18n="carousel-marketing">MARKETING</h1>
+                  <h3 class="h1 section-title" data-i18n="carousel-marketing">MARKETING</h3>
                   <p class="fs-5 mt-3 text-black" data-i18n="carousel-marketing-desc">
                     "Gerencia a imagem da equipe, captação de patrocínios e
                         divulgação do projeto."</p>
@@ -358,7 +380,7 @@
       <section class="trajetoria py-5" id="trajet">
         <div class="container">
           <div class="text-center mb-5">
-            <h1 class="display-5 fw-bold text-black" data-i18n="trajetoria-titulo">NOSSA TRAJETÓRIA</h1>
+            <h2 class="display-5 fw-bold text-black section-title" data-i18n="trajetoria-titulo">NOSSA TRAJETÓRIA</h2>
             <p class="lead text-black" data-i18n="trajetoria-lead">
               A evolução da Urubus Aerodesign ao longo dos anos
             </p>
@@ -368,7 +390,7 @@
             <div class="timeline-item left">
               <div class="timeline-content shadow-sm">
                 <div class="date text">2025</div>
-                <h1 data-i18n="timeline-2025-title">ALGUM TITULO</h1>
+                <h3 class="h1 section-title" data-i18n="timeline-2025-title">ALGUM TITULO</h3>
                 <p class="fs-5 mt-4 text-black mb-4" data-i18n="timeline-2025-desc">"Lorem ipsum dolor sit amet, consectetur adipiscing elit,
                     sed do eiusmod tempor incididunt ut labore et dolore magna
                     aliqua. Ut enim ad minim veniam, quis nostrud exercitation
@@ -379,7 +401,7 @@
             <div class="timeline-item right">
               <div class="timeline-content shadow-sm">
                 <div class="date">2024</div>
-                <h1 data-i18n="timeline-2024-title">ALGUM TITULO</h1>
+                <h3 class="h1 section-title" data-i18n="timeline-2024-title">ALGUM TITULO</h3>
                 <p class="fs-5 mt-4 text-black mb-4" data-i18n="timeline-2024-desc">"Lorem ipsum dolor sit amet, consectetur adipiscing elit,
                     sed do eiusmod tempor incididunt ut labore et dolore magna
                     aliqua. Ut enim ad minim veniam, quis nostrud exercitation
@@ -390,7 +412,7 @@
             <div class="timeline-item left">
               <div class="timeline-content shadow-sm">
                 <div class="date">2023</div>
-                <h1 data-i18n="timeline-2023-title">ALGUM TITULO</h1>
+                <h3 class="h1 section-title" data-i18n="timeline-2023-title">ALGUM TITULO</h3>
                 <p class="fs-5 mt-4 text-black mb-4" data-i18n="timeline-2023-desc">"Lorem ipsum dolor sit amet, consectetur adipiscing elit,
                     sed do eiusmod tempor incididunt ut labore et dolore magna
                     aliqua. Ut enim ad minim veniam, quis nostrud exercitation
@@ -401,7 +423,7 @@
             <div class="timeline-item right">
               <div class="timeline-content shadow-sm">
                 <div class="date">2018</div>
-                <h1 data-i18n="timeline-2018-title">TITULO</h1>
+                <h3 class="h1 section-title" data-i18n="timeline-2018-title">TITULO</h3>
                 <p class="fs-5 mt-4 text-black mb-4" data-i18n="timeline-2018-desc">"Lorem ipsum dolor sit amet, consectetur adipiscing elit,
                     sed do eiusmod tempor incididunt ut labore et dolore magna
                     aliqua. Ut enim ad minim veniam, quis nostrud exercitation
@@ -412,7 +434,7 @@
             <div class="timeline-item left">
               <div class="timeline-content shadow-sm">
                 <div class="date">2016</div>
-                <h1 data-i18n="timeline-2016-title">ALGUM TITULO</h1>
+                <h3 class="h1 section-title" data-i18n="timeline-2016-title">ALGUM TITULO</h3>
                 <p class="fs-5 mt-4 text-black mb-4" data-i18n="timeline-2016-desc">"Lorem ipsum dolor sit amet, consectetur adipiscing elit,
                     sed do eiusmod tempor incididunt ut labore et dolore magna
                     aliqua. Ut enim ad minim veniam, quis nostrud exercitation
@@ -423,7 +445,7 @@
             <div class="timeline-item right">
               <div class="timeline-content shadow-sm">
                 <div class="date text">2014</div>
-                <h1 data-i18n="timeline-2014-title">ALGUM TITULO</h1>
+                <h3 class="h1 section-title" data-i18n="timeline-2014-title">ALGUM TITULO</h3>
                 <p class="fs-5 mt-4 text-black mb-4" data-i18n="timeline-2014-desc">"Lorem ipsum dolor sit amet, consectetur adipiscing elit,
                     sed do eiusmod tempor incididunt ut labore et dolore magna
                     aliqua. Ut enim ad minim veniam, quis nostrud exercitation
@@ -437,7 +459,7 @@
       <section id="patro" class="py-5 mt-3 bg-white">
         <div class="container">
           <div class="text-center mb-5">
-            <h1 class="display-5 fw-bold text-black" data-i18n="patro-titulo">PATROCINADORES</h1>
+            <h2 class="display-5 fw-bold text-black section-title" data-i18n="patro-titulo">PATROCINADORES</h2>
             <p class="lead text-black" data-i18n="patro-lead">
               Empresas que fazem nosso voo ser possível
             </p>
@@ -564,7 +586,7 @@
       <section id="contato" class="py-5">
         <div class="container">
           <div class="text-center mb-5">
-            <h1 class="display-5 fw-bold text-black" data-i18n="contato-titulo">FALE CONOSCO</h1>
+            <h2 class="display-5 fw-bold text-black section-title" data-i18n="contato-titulo">FALE CONOSCO</h2>
             <p class="lead text-black" data-i18n="contato-lead">
               Dúvidas, parcerias ou imprensa?
             </p>
@@ -577,7 +599,7 @@
                   <ion-icon name="mail-open-outline"></ion-icon>
                 </div>
 
-                <h2 class="mb-3" data-i18n="contato-comercial">Contato Comercial</h2>
+                <h3 class="h2 mb-3 section-title" data-i18n="contato-comercial">Contato Comercial</h3>
                 <p class="mb-4 text-black fs-5" data-i18n="contato-desc">
                   Para propostas de patrocínio e assuntos institucionais,
                   envie um e-mail para nossa equipe.
@@ -601,17 +623,23 @@
                     <a
                       href="https://www.instagram.com/urubus_aerodesign/"
                       target="_blank"
-                      ><ion-icon name="logo-instagram"></ion-icon
+                      rel="noopener"
+                      aria-label="Instagram"
+                      ><ion-icon name="logo-instagram" aria-hidden="true"></ion-icon
                     ></a>
                     <a
                       href="https://www.linkedin.com/company/urubusaerodesign/?originalSubdomain=br"
                       target="_blank"
-                      ><ion-icon name="logo-linkedin"></ion-icon
+                      rel="noopener"
+                      aria-label="LinkedIn"
+                      ><ion-icon name="logo-linkedin" aria-hidden="true"></ion-icon
                     ></a>
                     <a
                       href="https://www.youtube.com/@urubusaerodesign"
                       target="_blank"
-                      ><ion-icon name="logo-youtube"></ion-icon
+                      rel="noopener"
+                      aria-label="YouTube"
+                      ><ion-icon name="logo-youtube" aria-hidden="true"></ion-icon
                     ></a>
                   </div>
                 </div>
