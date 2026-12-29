@@ -79,14 +79,14 @@ h1 {
 }
 
 h2 {
-  font-family: "Arial Nova", Arial, sans-serif;
+  font-family: "Amiko", Arial, sans-serif;
   font-weight: 400;
   font-style: normal;
 }
 
 div.chamada a {
-  font-family: "Arial Nova", Arial, sans-serif;
-  font-weight: 1000;
+  font-family: "Amiko", Arial, sans-serif;
+  font-weight: 700;
   font-size: max(16px, 1.8vw);
   color: black;
 
@@ -138,66 +138,6 @@ div.chamada a:hover {
   z-index: 2;
 }
 
-#wind-container {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 15%,
-    black 30%,
-    black 70%,
-    transparent 85%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 15%,
-    black 30%,
-    black 70%,
-    transparent 85%
-  );
-}
-
-.wind-line {
-  position: absolute;
-  width: 1px;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(0, 0, 0, 0.05) 20%,
-    rgba(0, 0, 0, 0.5) 50%,
-    rgba(0, 0, 0, 0.05) 80%,
-    transparent 100%
-  );
-  top: -400px;
-  will-change: transform, opacity;
-  --curve-dir: 1;
-}
-
-@keyframes windDrop {
-  0% {
-    /* Começa reto */
-    transform: translate(0, 0) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: var(--wind-opacity, 0.8);
-  }
-  65% {
-    transform: translate(0, 90%);
-    opacity: var(--wind-opacity, 0.8);
-  }
-  100% {
-    transform: translate(calc(var(--curve-dir) * 120px), 140%)
-      rotate(calc(var(--curve-dir) * 15deg));
-    opacity: 0;
-  }
-}
-
 /*== Header ==*/
 header {
   position: relative;
@@ -214,22 +154,24 @@ header nav#nav-esq {
   background: #148cfc;
 
   display: flex;
-  justify-content: center;
-  flex-flow: row;
   align-items: center;
+  padding: 0 2rem;
 
   position: fixed;
   z-index: 1000;
   transition: all 0.3s ease;
+  box-sizing: border-box;
 }
 
+/* Logo on the left — part of flex flow (not absolute) */
 header nav#nav-esq div#logo {
   width: 100px;
   height: 85px;
-  position: absolute;
-  left: 4rem; /* Distância da esquerda */
-  top: 35%;
+  display: flex;
   align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: auto; /* pushes logo to the left */
 }
 header nav#nav-esq div#logo img {
   max-width: 100%;
@@ -237,7 +179,7 @@ header nav#nav-esq div#logo img {
   margin: 0;
 }
 
-/* ==Menu Hamburguer==*/
+/* Hamburger menu — hidden on desktop, shown only on mobile via mobile.css */
 header nav#nav-esq ul#icone-menu {
   display: none;
 }
@@ -253,20 +195,19 @@ header nav#nav-esq ul#icone-menu li ion-icon {
   margin-right: 2rem;
 }
 
-/*==Menu Principal==*/
+/* Menu in the center */
 header nav#nav-esq ul#menu-principal {
   margin: 0;
   padding: 0;
-  align-items: center;
   display: flex;
-  text-align: center;
-  flex-flow: row wrap;
-  margin-left: 3rem;
+  align-items: center;
+  gap: 2.5rem;
+  flex-shrink: 1;
+  justify-content: center;
 }
 
 header nav#nav-esq ul#menu-principal li {
   list-style: none;
-  margin-right: 5rem;
 }
 
 header nav#nav-esq ul#menu-principal li a {
@@ -274,10 +215,10 @@ header nav#nav-esq ul#menu-principal li a {
   margin: 0;
   color: black;
   font-size: 150%;
-  justify-content: center;
   text-align: center;
   font-family: "Anton", sans-serif;
   transition: all 0.3s ease-out;
+  white-space: nowrap;
 }
 header nav#nav-esq ul#menu-principal li a:hover {
   border-bottom: 1px solid #fce20d;
@@ -287,10 +228,39 @@ header nav#nav-esq ul#menu-principal li a:hover {
   transform: translateY(-2px);
 }
 
+/* Language selector on the right */
+#lang-selector {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  margin-left: auto; /* pushes language selector to the right */
+}
+
+#lang-selector .lang-btn {
+  background: transparent;
+  border: 2px solid #fce20d;
+  color: black;
+  font-family: "Anton", sans-serif;
+  font-size: 1.1rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#lang-selector .lang-btn.active {
+  background: #fce20d;
+  color: #000;
+  font-weight: bold;
+}
+
+#lang-selector .lang-btn:hover:not(.active) {
+  background: rgba(252, 226, 13, 0.15);
+}
+
 /* == CHAMADA == */
 header div.chamada {
   position: relative;
-  overflow: hidden;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -298,13 +268,14 @@ header div.chamada {
   justify-content: center;
   text-align: center;
   padding: 0 20px;
-  height: calc(95vh - 95px);
+  min-height: calc(95vh - 95px);
   margin-top: 95px;
 }
 header div.chamada h1 img {
   max-width: 100%;
   height: auto;
   width: 300px;
+  max-width: 80vw;
   display: block;
   margin: 0 auto 2rem auto;
   animation: flutuarSuave 7s ease-in-out infinite;
@@ -314,7 +285,7 @@ header div.chamada h2 {
   font-size: 1.2rem;
   font-weight: 500;
   color: #000;
-  max-width: 600px;
+  max-width: 90vw;
   margin-top: 1.5rem;
   margin-bottom: 0.2rem;
   line-height: 1.5;
@@ -327,7 +298,6 @@ section.sobre {
   padding-bottom: 30px;
   margin-bottom: 20px;
   text-align: center;
-  margin-right: 30px;
 }
 
 section div.sobre-title h1 {
@@ -433,7 +403,7 @@ html {
   margin-bottom: 10px;
 }
 .caption-urubus h2 {
-  font-family: "Arial Nova", Arial, sans-serif;
+  font-family: "Amiko", Arial, sans-serif;
   font-weight: 400;
   font-style: normal;
   color: #000000; /* Título preto */
@@ -757,4 +727,131 @@ html {
 
 .social-links a:hover {
   color: #148cfc; 
+}
+
+/* ==== ENTRANCE ANIMATION (preloader) ==== */
+#entrance-overlay {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1s ease;
+  pointer-events: auto;
+}
+
+#entrance-overlay.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.entrance-logo h1 img {
+  width: 380px;
+  max-width: 85vw;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  animation: flutuarSuave 7s ease-in-out infinite;
+}
+
+#entrance-wind {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 15%,
+    black 30%,
+    black 70%,
+    transparent 85%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 15%,
+    black 30%,
+    black 70%,
+    transparent 85%
+  );
+}
+
+.entrance-wind-line {
+  position: absolute;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.05) 20%,
+    rgba(0, 0, 0, 0.5) 50%,
+    rgba(0, 0, 0, 0.05) 80%,
+    transparent 100%
+  );
+  top: -400px;
+  will-change: transform, opacity;
+  --curve-dir: 1;
+}
+
+@keyframes entranceWindDrop {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--wind-opacity, 0.8);
+  }
+  65% {
+    transform: translate(0, 90%);
+    opacity: var(--wind-opacity, 0.8);
+  }
+  100% {
+    transform: translate(calc(var(--curve-dir) * 120px), 140%)
+      rotate(calc(var(--curve-dir) * 15deg));
+    opacity: 0;
+  }
+}
+
+/* Hide content until entrance finishes */
+.content-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.content-visible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1s ease;
+}
+
+/* ==== FONT SPACING FIXES (fullscreen clipping) ==== */
+h1 {
+  line-height: 1.15;
+  letter-spacing: 0.5px;
+  overflow-wrap: break-word;
+}
+
+h2 {
+  line-height: 1.4;
+  letter-spacing: 0.3px;
+  overflow-wrap: break-word;
+}
+
+.caption-urubus h1,
+.caption-urubus h2 {
+  line-height: 1.2;
+  letter-spacing: 0.4px;
+}
+
+.timeline-content h1 {
+  line-height: 1.1;
+  letter-spacing: 0.5px;
+}
+
+header div.chamada h2 {
+  line-height: 1.6;
 }

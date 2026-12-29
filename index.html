@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>urubus Aerodesign</title>
+    <title>Urubus Aerodesign</title>
 
     <link rel="stylesheet" href="./styles/style.css" />
     <link rel="stylesheet" href="./styles/mobile.css" />
@@ -37,9 +37,29 @@
       href="https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=Open+Sans:wght@300;400;600&family=Pacifico&display=swap"
       rel="stylesheet"
     />
+    <!-- Microsoft Translator Widget (full-page auto translation) -->
+    <script src="https://www.microsofttranslator.com/ajax/v3/Ajax.svc/onload?callback=MicrosoftTranslatorSetup"></script>
+
+    <!-- Favicons — light theme (white background) -->
+    <link rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: light)" href="./images/favicons/favicon fundo branco 32x32.png" />
+    <link rel="icon" type="image/png" sizes="180x180" media="(prefers-color-scheme: light)" href="./images/favicons/favicon fundo branco 180x180.png" />
+    <link rel="icon" type="image/png" media="(prefers-color-scheme: light)" href="./images/favicons/favicon fundo branco.png" />
+    <link rel="icon" type="image/x-icon" media="(prefers-color-scheme: light)" href="./images/favicons/favicon fundo branco.ico" />
+
+    <!-- Favicons — dark theme (black background) -->
+    <link rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)" href="./images/favicons/favicon fundo preto 32x32.png" />
+    <link rel="icon" type="image/png" sizes="180x180" media="(prefers-color-scheme: dark)" href="./images/favicons/favicon fundo preto 180x180.png" />
+    <link rel="icon" type="image/png" media="(prefers-color-scheme: dark)" href="./images/favicons/favicon fundo preto.png" />
+    <link rel="icon" type="image/x-icon" media="(prefers-color-scheme: dark)" href="./images/favicons/favicon fundo preto.ico" />
   </head>
   <body>
-    <header id="home">
+    <div id="entrance-overlay">
+      <div id="entrance-wind"></div>
+      <div class="entrance-logo">
+        <h1><img src="./images/homeUrubusLogo.png" alt="logoHome" /></h1>
+      </div>
+    </div>
+    <header id="home" class="content-hidden">
       <nav id="nav-esq">
         <div id="logo">
           <img src="./images/headermenuUrubusPreto.png" alt="logo" />
@@ -50,30 +70,34 @@
         </ul>
 
         <ul id="menu-principal">
-          <li><a href="#home">HOME</a></li>
-          <li><a href="#sobre">SOBRE</a></li>
-          <li><a href="#equipe">EQUIPE</a></li>
-          <li><a href="#trajet">TRAJETÓRIA</a></li>
-          <li><a href="#patro">PATROCINADORES</a></li>
-          <li><a href="#contato">CONTATO</a></li>
+          <li><a href="#home" data-i18n="nav-home">HOME</a></li>
+          <li><a href="#sobre" data-i18n="nav-sobre">SOBRE</a></li>
+          <li><a href="#equipe" data-i18n="nav-equipe">EQUIPE</a></li>
+          <li><a href="#trajet" data-i18n="nav-trajet">TRAJETÓRIA</a></li>
+          <li><a href="#patro" data-i18n="nav-patro">PATROCINADORES</a></li>
+          <li><a href="#contato" data-i18n="nav-contato">CONTATO</a></li>
         </ul>
+
+        <div id="lang-selector">
+          <button class="lang-btn active" data-lang="pt">PT</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
         <hr class="divisor-suave" />
       </nav>
 
       <div class="chamada">
-        <div id="wind-container"></div>
         <h1><img src="./images/homeUrubusLogo.png" alt="logoHome" /></h1>
-        <h2>Equipe de Aerodesign da Universidade Estadual de Campinas</h2>
-        <h1><a href="#sobre">CONHEÇA NOSSA EQUIPE</a></h1>
+        <h2 data-i18n="hero-subtitle">Equipe de Aerodesign da Universidade Estadual de Campinas</h2>
+        <h1><a href="#sobre" data-i18n="hero-cta">CONHEÇA NOSSA EQUIPE</a></h1>
       </div>
     </header>
 
-    <main>
+    <main class="content-hidden">
       <section class="SOBRE" id="sobre">
         <div class="sobre-title">
           <div class="text-secondary text-center">
             <div class="py-5 pb-0">
-              <h1 class="display- fw-bold text-black mb-1">QUEM SOMOS</h1>
+              <h1 class="display-4 fw-bold text-black mb-1" data-i18n="sobre-quem-somos">QUEM SOMOS</h1>
             </div>
           </div>
         </div>
@@ -102,44 +126,29 @@
                 <h1
                   class="display-5 fw-bold text-body-emphasis lh-1 mb-2 text-center"
                   id="sobre-box-title"
+                  data-i18n="sobre-a-equipe"
                 >
                   A EQUIPE
                 </h1>
-                <h2>
-                  <p class="fs-5 mt-4 text-black mb-4">
-                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-                    sed do eiusmod tempor incididunt ut labore et dolore magna
-                    aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                    ullamco laboris nisi ut aliquip ex ea commodo consequat."
-                  </p>
-                </h2>
+                <p class="fs-5 mt-4 text-black mb-4">Fundada em 2002, a Urubus Aerodesign é uma equipe extracurricular focada no
+                  desenvolvimento de aeromodelos competitivos. Administrada por alunos de diversos institutos da Universidade Estadual
+                  de Campinas (Unicamp), a equipe atua em todas as etapas da criação de uma aeronave radiocontrolada:
+                  desde o projeto conceitual até a manufatura. Anualmente, representa a Unicamp na competição SAE Brasil AeroDesign,
+                  buscando sempre inovar e atingir a excelência.
+                </p>
 
                 <div class="row g-3">
-                  <div class="col-md-6">
+                  <div class="col-12">
                     <div class="card h-100 shadow-sm">
                       <div class="card-body">
-                        <h1 class="card-title text-black mb-1" id="cartao1">
+                        <h1 class="card-title text-black mb-1" id="cartao1" data-i18n="sobre-card1-title">
                           Valores e missão
                         </h1>
-                        <p class="fs-5 text-black">
-                          "Lorem ipsum dolor sit amet, consectetur adipiscing
-                          elit, sed do eiusmod tempor incididunt ut labore et
-                          dolore magna aliqua."
+                        <p class="fs-5 text-black" data-i18n="sobre-card1-desc">
+                          Nossa missão é desenvolver aeronaves de alto desempenho com inovação, excelência técnica e trabalho em equipe, representando a Unicamp com orgulho na competição SAE Brasil AeroDesign. Visamos ser referência em aerodesign universitário, unindo conhecimento teórico e prática de voo.
                         </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-md-6">
-                    <div class="card h-100 shadow-sm">
-                      <div class="card-body">
-                        <h1 class="card-title text-black mb-1" id="cartao2">
-                          Visão e Futuro
-                        </h1>
-                        <p class="fs-5 text-black">
-                          "Lorem ipsum dolor sit amet, consectetur adipiscing
-                          elit, sed do eiusmod tempor incididunt ut labore et
-                          dolore magna aliqua."
+                        <p class="fs-5 text-black mt-3" data-i18n="sobre-card1-valores">
+                          <strong>Nossos valores:</strong> competitividade, inovação, criatividade, cooperação e liderança.
                         </p>
                       </div>
                     </div>
@@ -151,6 +160,7 @@
                         <h1
                           class="card-title text-black fs-1 mb-1"
                           id="cartao3"
+                          data-i18n="sobre-card3-title"
                         >
                           Não caminhamos sozinhos
                         </h1>
@@ -163,6 +173,7 @@
                           <a
                             href="#patro"
                             class="btn btn-primary btn-lg text-black"
+                            data-i18n="sobre-btn-patroc"
                             style="
                               background: #fce20d;
                               border: 0;
@@ -185,12 +196,10 @@
       <section class="EQUIPE" id="equipe">
         <div class="container py-5">
           <div class="text-center mb-5">
-            <h1 class="display-5 fw-bold text-black">ÁREAS</h1>
-            <h2>
-              <p class="lead text-black">
-                Conheça os departamentos técnicos da Urubus Aerodesign
-              </p>
-            </h2>
+            <h1 class="display-5 fw-bold text-black" data-i18n="equipe-areas">ÁREAS</h1>
+            <p class="lead text-black" data-i18n="equipe-lead">
+              Conheça os departamentos técnicos da Urubus Aerodesign
+            </p>
           </div>
 
           <div
@@ -241,119 +250,98 @@
             <div class="carousel-inner rounded">
               <div class="carousel-item active" data-bs-interval="4000">
                 <img
-                  src="https://source.unsplash.com/1200x600/?airplane,wing"
+                  src="https://picsum.photos/1200/600?random=1"
                   class="d-block w-100 urubus-carousel-img"
                   alt="Aerodinâmica"
                 />
                 <div class="carousel-caption caption-urubus">
-                  <h1>AERODINÂMICA</h1>
-                  <h2>
-                    <p class="fs-5 mt-3 text-black">
-                      "Responsável pelo estudo das forças do ar sobre a
-                      aeronave, garantindo sustentação e eficiência."
-                    </p>
-                  </h2>
+                  <h1 data-i18n="carousel-aerodinamica">AERODINÂMICA</h1>
+                  <p class="fs-5 mt-3 text-black" data-i18n="carousel-aerodinamica-desc">
+                    "Responsável pelo estudo das forças do ar sobre a
+                        aeronave, garantindo sustentação e eficiência."</p>
                 </div>
               </div>
 
               <div class="carousel-item" data-bs-interval="4000">
                 <img
-                  src="https://source.unsplash.com/1200x600/?cockpit,pilot"
+                  src="https://picsum.photos/1200/600?random=2"
                   class="d-block w-100 urubus-carousel-img"
                   alt="Estabilidade"
                 />
                 <div class="carousel-caption caption-urubus">
-                  <h1>ESTABILIDADE E CONTROLE</h1>
-                  <h2>
-                    <p class="fs-5 mt-3 text-black">
-                      "Garante que a aeronave seja controlável e mantenha uma
-                      trajetória segura durante o voo."
-                    </p>
-                  </h2>
+                  <h1 data-i18n="carousel-estabilidade">ESTABILIDADE E CONTROLE</h1>
+                  <p class="fs-5 mt-3 text-black" data-i18n="carousel-estabilidade-desc">
+                    "Garante que a aeronave seja controlável e mantenha uma
+                        trajetória segura durante o voo."</p>
                 </div>
               </div>
 
               <div class="carousel-item" data-bs-interval="4000">
                 <img
-                  src="https://source.unsplash.com/1200x600/?sky,flight"
+                  src="https://picsum.photos/1200/600?random=3"
                   class="d-block w-100 urubus-carousel-img"
                   alt="Desempenho"
                 />
                 <div class="carousel-caption caption-urubus">
-                  <h1>DESEMPENHO</h1>
-                  <h2>
-                    <p class="fs-5 mt-3 text-black">
-                      "Analisa a performance da aeronave, calculando distâncias
-                      de decolagem, pouso e carga paga."
-                    </p>
-                  </h2>
+                  <h1 data-i18n="carousel-desempenho">DESEMPENHO</h1>
+                  <p class="fs-5 mt-3 text-black" data-i18n="carousel-desempenho-desc">
+                    "Analisa a performance da aeronave, calculando distâncias
+                        de decolagem, pouso e carga paga."</p>
                 </div>
               </div>
 
               <div class="carousel-item" data-bs-interval="4000">
                 <img
-                  src="https://source.unsplash.com/1200x600/?carbonfiber,metal"
+                  src="https://picsum.photos/1200/600?random=4"
                   class="d-block w-100 urubus-carousel-img"
                   alt="Estruturas"
                 />
                 <div class="carousel-caption caption-urubus">
-                  <h1>ESTRUTURAS</h1>
-                  <h2>
-                    <p class="fs-5 mt-3 text-black">
-                      "Projeta a fuselagem e componentes para suportar as cargas
-                      de voo com leveza e resistência."
-                    </p>
-                  </h2>
+                  <h1 data-i18n="carousel-estruturas">ESTRUTURAS</h1>
+                  <p class="fs-5 mt-3 text-black" data-i18n="carousel-estruturas-desc">
+                    "Projeta a fuselagem e componentes para suportar as cargas
+                        de voo com leveza e resistência."</p>
                 </div>
               </div>
 
               <div class="carousel-item" data-bs-interval="4000">
                 <img
-                  src="https://source.unsplash.com/1200x600/?electronics,circuit"
+                  src="https://picsum.photos/1200/600?random=5"
                   class="d-block w-100 urubus-carousel-img"
                   alt="Elétrica"
                 />
                 <div class="carousel-caption caption-urubus">
-                  <h1>ELÉTRICA</h1>
-                  <h2>
-                    <p class="fs-5 mt-3 text-black">
-                      "Cuida de toda a parte eletrônica, sistemas de telemetria
-                      e aquisição de dados."
-                    </p>
-                  </h2>
+                  <h1 data-i18n="carousel-eletrica">ELÉTRICA</h1>
+                  <p class="fs-5 mt-3 text-black" data-i18n="carousel-eletrica-desc">
+                    "Cuida de toda a parte eletrônica, sistemas de telemetria
+                        e aquisição de dados."</p>
                 </div>
               </div>
               <div class="carousel-item" data-bs-interval="4000">
                 <img
-                  src="https://source.unsplash.com/1200x600/?team,meeting"
+                  src="https://picsum.photos/1200/600?random=6"
                   class="d-block w-100 urubus-carousel-img"
                   alt="Marketing"
                 />
                 <div class="carousel-caption caption-urubus">
-                  <h1>CARGAS E AEROELASTICIDADE</h1>
-                  <h2>
-                    <p class="fs-5 mt-3 text-black">
-                      "Analisa os esforços estruturais e a interação entre as
-                      forças aerodinâmicas e a flexibilidade da estrutura."
-                    </p>
-                  </h2>
+                  <h1 data-i18n="carousel-cargas">CARGAS E AEROELASTICIDADE</h1>
+                  <p class="fs-5 mt-3 text-black" data-i18n="carousel-cargas-desc">
+                    "Analisa os esforços estruturais e a interação entre as
+                        forças aerodinâmicas e a flexibilidade da estrutura."</p>
                 </div>
               </div>
 
               <div class="carousel-item" data-bs-interval="4000">
                 <img
-                  src="https://source.unsplash.com/1200x600/?physics,windtunnel"
+                  src="https://picsum.photos/1200/600?random=7"
                   class="d-block w-100 urubus-carousel-img"
                   alt="Cargas e Aeroelasticidade"
                 />
                 <div class="carousel-caption caption-urubus">
-                  <h1>MARKETING</h1>
-                  <h2>
-                    <p class="fs-5 mt-3 text-black">
-                      "Gerencia a imagem da equipe, captação de patrocínios e
-                      divulgação do projeto."
-                    </p>
-                  </h2>
+                  <h1 data-i18n="carousel-marketing">MARKETING</h1>
+                  <p class="fs-5 mt-3 text-black" data-i18n="carousel-marketing-desc">
+                    "Gerencia a imagem da equipe, captação de patrocínios e
+                        divulgação do projeto."</p>
                 </div>
               </div>
             </div>
@@ -367,7 +355,7 @@
                 class="carousel-control-prev-icon"
                 aria-hidden="true"
               ></span>
-              <span class="visually-hidden">Anterior</span>
+              <span class="visually-hidden" data-i18n="carousel-prev">Anterior</span>
             </button>
             <button
               class="carousel-control-next"
@@ -379,111 +367,85 @@
                 class="carousel-control-next-icon"
                 aria-hidden="true"
               ></span>
-              <span class="visually-hidden">Próximo</span>
+              <span class="visually-hidden" data-i18n="carousel-next">Próximo</span>
             </button>
           </div>
         </div>
       </section>
 
-      <section class="TRAJETÓRIA" id="trajet" class="py-5">
+      <section class="TRAJETÓRIA py-5" id="trajet">
         <div class="container">
           <div class="text-center mb-5">
-            <h1 class="display-5 fw-bold text-black">NOSSA TRAJETÓRIA</h1>
-            <h2>
-              <p class="lead text-black">
-                A evolução da Urubus Aerodesign ao longo dos anos
-              </p>
-            </h2>
+            <h1 class="display-5 fw-bold text-black" data-i18n="trajetoria-titulo">NOSSA TRAJETÓRIA</h1>
+            <p class="lead text-black" data-i18n="trajetoria-lead">
+              A evolução da Urubus Aerodesign ao longo dos anos
+            </p>
           </div>
 
           <div class="timeline-container">
             <div class="timeline-item left">
               <div class="timeline-content shadow-sm">
-                <div class="date text">2014</div>
+                <div class="date text">2025</div>
                 <h1>ALGUM TITULO</h1>
-                <h2>
-                  <p class="fs-5 mt-4 text-black mb-4">
-                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                <p class="fs-5 mt-4 text-black mb-4">"Lorem ipsum dolor sit amet, consectetur adipiscing elit,
                     sed do eiusmod tempor incididunt ut labore et dolore magna
                     aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                    ullamco laboris nisi ut aliquip ex ea commodo consequat."
-                  </p>
-                </h2>
+                    ullamco laboris nisi ut aliquip ex ea commodo consequat."</p>
               </div>
             </div>
 
             <div class="timeline-item right">
-              <div class="timeline-content shadow-sm">
-                <div class="date">2016</div>
-                <h1>ALGUM TITULO</h1>
-                <h2>
-                  <p class="fs-5 mt-4 text-black mb-4">
-                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-                    sed do eiusmod tempor incididunt ut labore et dolore magna
-                    aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                    ullamco laboris nisi ut aliquip ex ea commodo consequat."
-                  </p>
-                </h2>
-              </div>
-            </div>
-
-            <div class="timeline-item left">
-              <div class="timeline-content shadow-sm">
-                <div class="date">2018</div>
-                <h1>TITULO</h1>
-                <h2>
-                  <p class="fs-5 mt-4 text-black mb-4">
-                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-                    sed do eiusmod tempor incididunt ut labore et dolore magna
-                    aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                    ullamco laboris nisi ut aliquip ex ea commodo consequat."
-                  </p>
-                </h2>
-              </div>
-            </div>
-
-            <div class="timeline-item right">
-              <div class="timeline-content shadow-sm">
-                <div class="date">2023</div>
-                <h1>ALGUM TITULO</h1>
-                <h2>
-                  <p class="fs-5 mt-4 text-black mb-4">
-                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-                    sed do eiusmod tempor incididunt ut labore et dolore magna
-                    aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                    ullamco laboris nisi ut aliquip ex ea commodo consequat."
-                  </p>
-                </h2>
-              </div>
-            </div>
-
-            <div class="timeline-item left">
               <div class="timeline-content shadow-sm">
                 <div class="date">2024</div>
                 <h1>ALGUM TITULO</h1>
-                <h2>
-                  <p class="fs-5 mt-4 text-black mb-4">
-                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                <p class="fs-5 mt-4 text-black mb-4">"Lorem ipsum dolor sit amet, consectetur adipiscing elit,
                     sed do eiusmod tempor incididunt ut labore et dolore magna
                     aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                    ullamco laboris nisi ut aliquip ex ea commodo consequat."
-                  </p>
-                </h2>
+                    ullamco laboris nisi ut aliquip ex ea commodo consequat."</p>
+              </div>
+            </div>
+
+            <div class="timeline-item left">
+              <div class="timeline-content shadow-sm">
+                <div class="date">2023</div>
+                <h1>ALGUM TITULO</h1>
+                <p class="fs-5 mt-4 text-black mb-4">"Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                    sed do eiusmod tempor incididunt ut labore et dolore magna
+                    aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+                    ullamco laboris nisi ut aliquip ex ea commodo consequat."</p>
               </div>
             </div>
 
             <div class="timeline-item right">
               <div class="timeline-content shadow-sm">
-                <div class="date">2025</div>
-                <h1>ALGUM TITULO</h1>
-                <h2>
-                  <p class="fs-5 mt-4 text-black mb-4">
-                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                <div class="date">2018</div>
+                <h1>TITULO</h1>
+                <p class="fs-5 mt-4 text-black mb-4">"Lorem ipsum dolor sit amet, consectetur adipiscing elit,
                     sed do eiusmod tempor incididunt ut labore et dolore magna
                     aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                    ullamco laboris nisi ut aliquip ex ea commodo consequat."
-                  </p>
-                </h2>
+                    ullamco laboris nisi ut aliquip ex ea commodo consequat."</p>
+              </div>
+            </div>
+
+            <div class="timeline-item left">
+              <div class="timeline-content shadow-sm">
+                <div class="date">2016</div>
+                <h1>ALGUM TITULO</h1>
+                <p class="fs-5 mt-4 text-black mb-4">"Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                    sed do eiusmod tempor incididunt ut labore et dolore magna
+                    aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+                    ullamco laboris nisi ut aliquip ex ea commodo consequat."</p>
+              </div>
+            </div>
+
+            <div class="timeline-item right">
+              <div class="timeline-content shadow-sm">
+                <div class="date text">2014</div>
+                <h1>ALGUM TITULO</h1>
+                <p class="fs-5 mt-4 text-black mb-4">"Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                    sed do eiusmod tempor incididunt ut labore et dolore magna
+                    aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+                    ullamco laboris nisi ut aliquip ex ea commodo consequat."</p>
               </div>
             </div>
           </div>
@@ -493,12 +455,10 @@
       <section id="patro" class="py-5 mt-3 bg-white">
         <div class="container">
           <div class="text-center mb-5">
-            <h1 class="display-5 fw-bold text-black">PATROCINADORES</h1>
-            <h2>
-              <p class="lead text-black">
-                Empresas que fazem nosso voo ser possível
-              </p>
-            </h2>
+            <h1 class="display-5 fw-bold text-black" data-i18n="patro-titulo">PATROCINADORES</h1>
+            <p class="lead text-black" data-i18n="patro-lead">
+              Empresas que fazem nosso voo ser possível
+            </p>
           </div>
 
           <div class="row row-cols-2 row-cols-md-4 g-4 justify-content-center">
@@ -595,7 +555,7 @@
 
           <div class="text-center mt-5">
             <div class="chamada" style="height: auto; margin-top: 0">
-              <a href="#contato">SEJA UM PARCEIRO</a>
+              <a href="#contato" data-i18n="patro-btn-parceiro">SEJA UM PARCEIRO</a>
             </div>
           </div>
         </div>
@@ -604,10 +564,10 @@
       <section id="contato" class="py-5">
         <div class="container">
           <div class="text-center mb-5">
-            <h1 class="display-5 fw-bold text-black">FALE CONOSCO</h1>
-            <h2>
-              <p class="lead text-black">Dúvidas, parcerias ou imprensa?</p>
-            </h2>
+            <h1 class="display-5 fw-bold text-black" data-i18n="contato-titulo">FALE CONOSCO</h1>
+            <p class="lead text-black" data-i18n="contato-lead">
+              Dúvidas, parcerias ou imprensa?
+            </p>
           </div>
 
           <div class="row justify-content-center">
@@ -617,12 +577,11 @@
                   <ion-icon name="mail-open-outline"></ion-icon>
                 </div>
 
-                <h2 class="mb-3">Contato Comercial</h2>
-                <h2>
-                  <p class="mb-4 text-black fs-5">
-                    Para propostas de patrocínio e assuntos institucionais,
-                    envie um e-mail para nossa equipe.
-                  </p>
+                <h2 class="mb-3" data-i18n="contato-comercial">Contato Comercial</h2>
+                <p class="mb-4 text-black fs-5" data-i18n="contato-desc">
+                  Para propostas de patrocínio e assuntos institucionais,
+                  envie um e-mail para nossa equipe.
+                </p>
 
                   <a
                     href="mailto:contato@urubusaerodesign.com"
@@ -630,17 +589,13 @@
                   >
                     urubusaerodesign@gmail.com
                   </a>
-                </h2>
                 <div class="divider-mini my-4"></div>
 
                 <div class="extra-info">
-                  <h2>
-                    <p class="mb-3 fs-5 text-black">
-                      <ion-icon name="location-outline" class="me-2"></ion-icon>
-                      Rua Bernardo Sayão, 100 Cidade Universitária, Campinas -
-                      SP
-                    </p>
-                  </h2>
+                  <p class="mb-3 fs-5 text-black" data-i18n="contato-endereco">
+                    <ion-icon name="location-outline" class="me-2"></ion-icon>
+                    Rua Bernardo Sayão, 100 Cidade Universitária, Campinas -
+                    SP</p>
 
                   <div class="social-links mt-3">
                     <a
@@ -667,7 +622,7 @@
       </section>
     </main>
 
-    <footer></footer>
+    <footer class="content-hidden"></footer>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <script
@@ -683,8 +638,6 @@
     ></script>
 
     <script src="./script/script.js"></script>
-
-    <script src="./bootstrap-5.3.8/"></script>
 
     <script
       src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"

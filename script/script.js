@@ -1,3 +1,210 @@
+// ==== ENTRANCE ANIMATION ====
+window.addEventListener("load", function () {
+  const overlay = document.getElementById("entrance-wind");
+  const windDensity = 120;
+  let intervalId;
+
+  function createWindLine() {
+    const line = document.createElement("div");
+    line.classList.add("entrance-wind-line");
+
+    const positionPercent = Math.random() * 50 + 25;
+    line.style.left = positionPercent + "%";
+
+    let curveDirection = positionPercent < 50 ? -1 : 1;
+    line.style.setProperty("--curve-dir", curveDirection);
+
+    const height = Math.random() * 300 + 250;
+    line.style.height = height + "px";
+
+    const duration = Math.random() * 0.6 + 0.5;
+    const randomOpacity = Math.random() * 0.5 + 0.2;
+    line.style.setProperty("--wind-opacity", randomOpacity);
+
+    line.style.animation = `entranceWindDrop ${duration}s ease-in infinite`;
+
+    overlay.appendChild(line);
+
+    setTimeout(() => {
+      line.remove();
+    }, duration * 1000 + 100);
+  }
+
+  intervalId = setInterval(createWindLine, windDensity);
+
+  // After ~2 seconds, fade out the entrance and reveal the site
+  setTimeout(function () {
+    clearInterval(intervalId);
+
+    const entranceOverlay = document.getElementById("entrance-overlay");
+    entranceOverlay.classList.add("fade-out");
+
+    // Reveal all hidden content
+    document.querySelectorAll(".content-hidden").forEach(function (el) {
+      el.classList.remove("content-hidden");
+      el.classList.add("content-visible");
+    });
+
+    setTimeout(function () {
+      entranceOverlay.remove();
+    }, 700);
+  }, 2000);
+});
+
+// ==== CLIENT-SIDE TRANSLATION (PT <-> EN) ====
+const translations = {
+  pt: {
+    "nav-home": "HOME",
+    "nav-sobre": "SOBRE",
+    "nav-equipe": "EQUIPE",
+    "nav-trajet": "TRAJETÓRIA",
+    "nav-patro": "PATROCINADORES",
+    "nav-contato": "CONTATO",
+    "hero-subtitle": "Equipe de Aerodesign da Universidade Estadual de Campinas",
+    "hero-cta": "CONHEÇA NOSSA EQUIPE",
+    "sobre-quem-somos": "QUEM SOMOS",
+    "sobre-a-equipe": "A EQUIPE",
+    "sobre-card1-title": "Valores e missão",
+    "sobre-card1-desc": "Nossa missão é desenvolver aeronaves de alto desempenho com inovação, excelência técnica e trabalho em equipe, representando a Unicamp com orgulho na competição SAE Brasil AeroDesign. Visamos ser referência em aerodesign universitário, unindo conhecimento teórico e prática de voo.",
+    "sobre-card1-valores": "<strong>Nossos valores:</strong> competitividade, inovação, criatividade, cooperação e liderança.",
+    "sobre-card3-title": "Não caminhamos sozinhos",
+    "sobre-btn-patroc": "Patrocinadores",
+    "equipe-areas": "ÁREAS",
+    "equipe-lead": "Conheça os departamentos técnicos da Urubus Aerodesign",
+    "carousel-aerodinamica": "AERODINÂMICA",
+    "carousel-aerodinamica-desc":
+      '"Responsável pelo estudo das forças do ar sobre a aeronave, garantindo sustentação e eficiência."',
+    "carousel-estabilidade": "ESTABILIDADE E CONTROLE",
+    "carousel-estabilidade-desc":
+      '"Garante que a aeronave seja controlável e mantenha uma trajetória segura durante o voo."',
+    "carousel-desempenho": "DESEMPENHO",
+    "carousel-desempenho-desc":
+      '"Analisa a performance da aeronave, calculando distâncias de decolagem, pouso e carga paga."',
+    "carousel-estruturas": "ESTRUTURAS",
+    "carousel-estruturas-desc":
+      '"Projeta a fuselagem e componentes para suportar as cargas de voo com leveza e resistência."',
+    "carousel-eletrica": "ELÉTRICA",
+    "carousel-eletrica-desc":
+      '"Cuida de toda a parte eletrônica, sistemas de telemetria e aquisição de dados."',
+    "carousel-cargas": "CARGAS E AEROELASTICIDADE",
+    "carousel-cargas-desc":
+      '"Analisa os esforços estruturais e a interação entre as forças aerodinâmicas e a flexibilidade da estrutura."',
+    "carousel-marketing": "MARKETING",
+    "carousel-marketing-desc":
+      '"Gerencia a imagem da equipe, captação de patrocínios e divulgação do projeto."',
+    "carousel-prev": "Anterior",
+    "carousel-next": "Próximo",
+    "trajetoria-titulo": "NOSSA TRAJETÓRIA",
+    "trajetoria-lead": "A evolução da Urubus Aerodesign ao longo dos anos",
+    "patro-titulo": "PATROCINADORES",
+    "patro-lead": "Empresas que fazem nosso voo ser possível",
+    "patro-btn-parceiro": "SEJA UM PARCEIRO",
+    "contato-titulo": "FALE CONOSCO",
+    "contato-lead": "Dúvidas, parcerias ou imprensa?",
+    "contato-comercial": "Contato Comercial",
+    "contato-desc":
+      "Para propostas de patrocínio e assuntos institucionais, envie um e-mail para nossa equipe.",
+    "contato-endereco": "Rua Bernardo Sayão, 100 Cidade Universitária, Campinas - SP",
+  },
+  en: {
+    "nav-home": "HOME",
+    "nav-sobre": "ABOUT",
+    "nav-equipe": "TEAM",
+    "nav-trajet": "JOURNEY",
+    "nav-patro": "SPONSORS",
+    "nav-contato": "CONTACT",
+    "hero-subtitle": "Aerodesign Team of the University of Campinas",
+    "hero-cta": "MEET OUR TEAM",
+    "sobre-quem-somos": "WHO WE ARE",
+    "sobre-a-equipe": "THE TEAM",
+    "sobre-card1-title": "Values and Mission",
+    "sobre-card1-desc": "Our mission is to develop high-performance aircraft with innovation, technical excellence and teamwork, representing Unicamp with pride in the SAE Brasil AeroDesign competition. We aim to be a reference in university aerodesign, combining theoretical knowledge and flight practice.",
+    "sobre-card1-valores": "<strong>Our values:</strong> competitiveness, innovation, creativity, cooperation and leadership.",
+    "sobre-card3-title": "We Do Not Walk Alone",
+    "sobre-btn-patroc": "Sponsors",
+    "equipe-areas": "AREAS",
+    "equipe-lead": "Get to know the technical departments of Urubus Aerodesign",
+    "carousel-aerodinamica": "AERODYNAMICS",
+    "carousel-aerodinamica-desc":
+      '"Responsible for studying the forces of air on the aircraft, ensuring lift and efficiency."',
+    "carousel-estabilidade": "STABILITY AND CONTROL",
+    "carousel-estabilidade-desc":
+      '"Ensures the aircraft is controllable and maintains a safe trajectory during flight."',
+    "carousel-desempenho": "PERFORMANCE",
+    "carousel-desempenho-desc":
+      '"Analyzes aircraft performance, calculating takeoff, landing and payload distances."',
+    "carousel-estruturas": "STRUCTURES",
+    "carousel-estruturas-desc":
+      '"Designs the fuselage and components to withstand flight loads with lightness and strength."',
+    "carousel-eletrica": "ELECTRICAL",
+    "carousel-eletrica-desc":
+      '"Handles all electronics, telemetry systems and data acquisition."',
+    "carousel-cargas": "LOADS AND AEROELASTICITY",
+    "carousel-cargas-desc":
+      '"Analyzes structural loads and the interaction between aerodynamic forces and structural flexibility."',
+    "carousel-marketing": "MARKETING",
+    "carousel-marketing-desc":
+      '"Manages the team image, sponsorship acquisition and project promotion."',
+    "carousel-prev": "Previous",
+    "carousel-next": "Next",
+    "trajetoria-titulo": "OUR JOURNEY",
+    "trajetoria-lead": "The evolution of Urubus Aerodesign over the years",
+    "patro-titulo": "SPONSORS",
+    "patro-lead": "Companies that make our flight possible",
+    "patro-btn-parceiro": "BECOME A PARTNER",
+    "contato-titulo": "CONTACT US",
+    "contato-lead": "Questions, partnerships or press?",
+    "contato-comercial": "Commercial Contact",
+    "contato-desc":
+      "For sponsorship proposals and institutional matters, send an email to our team.",
+    "contato-endereco": "Rua Bernardo Sayão, 100 University City, Campinas - SP",
+  },
+};
+
+function setLanguage(lang) {
+  document.documentElement.setAttribute("lang", lang);
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (translations[lang] && translations[lang][key]) {
+      el.innerHTML = translations[lang][key];
+    }
+  });
+
+  // Update active button state
+  document.querySelectorAll("#lang-selector .lang-btn").forEach((btn) => {
+    btn.classList.remove("active");
+    if (btn.getAttribute("data-lang") === lang) {
+      btn.classList.add("active");
+    }
+  });
+
+  localStorage.setItem("urubus-lang", lang);
+}
+
+function initLanguage() {
+  const saved = localStorage.getItem("urubus-lang");
+  const lang = saved || "pt"; // default to Portuguese
+  setLanguage(lang);
+}
+
+// Microsoft Translator widget callback
+window.MicrosoftTranslatorSetup = function () {
+  // Widget auto-initializes on the page
+};
+
+// Initialize language on DOM ready
+document.addEventListener("DOMContentLoaded", initLanguage);
+
+// Wire up language buttons
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("#lang-selector .lang-btn").forEach((btn) => {
+    btn.addEventListener("click", function () {
+      const lang = this.getAttribute("data-lang");
+      setLanguage(lang);
+    });
+  });
+});
+
 // função mobile
 function mostramenu() {
   // Mostra o menu principal com animação
@@ -45,44 +252,6 @@ $("header nav#nav-esq ul#menu-principal li a").click(function () {
   }
 });
 
-document.addEventListener("DOMContentLoaded", function () {
-  const windContainer = document.getElementById("wind-container");
-
-  const windDensity = 180;
-
-  function createWindLine() {
-    const line = document.createElement("div");
-    line.classList.add("wind-line");
-
-    const positionPercent = Math.random() * 50 + 25;
-    line.style.left = positionPercent + "%";
-
-    let curveDirection = positionPercent < 50 ? -1 : 1;
-
-    line.style.setProperty("--curve-dir", curveDirection);
-
-    const height = Math.random() * 300 + 250;
-    line.style.height = height + "px";
-
-    const duration = Math.random() * 0.6 + 0.5;
-
-    const randomOpacity = Math.random() * 0.5 + 0.2;
-    line.style.setProperty("--wind-opacity", randomOpacity);
-
-    line.style.animation = `windDrop ${duration}s ease-in infinite`;
-
-    windContainer.appendChild(line);
-
-    setTimeout(
-      () => {
-        line.remove();
-      },
-      duration * 1000 + 100,
-    );
-  }
-
-  setInterval(createWindLine, windDensity);
-});
 $(window).resize(function () {
   if ($(window).width() > 630) {
     // Se a tela for maior que 630px, remove o display: flex/none e as animações

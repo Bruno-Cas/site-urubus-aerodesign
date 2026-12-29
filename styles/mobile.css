@@ -14,6 +14,11 @@
     justify-content: center;
     text-align: center;
     margin-left: -3rem;
+    margin-right: 0; /* reset desktop auto margin */
+  }
+
+  #lang-selector {
+    display: none; /* hide language selector on mobile */
   }
 
   header nav#nav-esq ul#icone-menu {
