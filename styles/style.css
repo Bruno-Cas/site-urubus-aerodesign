@@ -305,12 +305,12 @@ section div.sobre-title h1 {
   margin-bottom: 2rem;
 }
 
-section div.sobre-box-title h1 {
+section #sobre-box-title h1 {
   font-size: max(50px, 1.5vw);
   margin-bottom: 2rem;
 }
 
-section div.texto-sobre h2 {
+#texto-sobre h2 {
   font-size: max(10px, 1.5vw);
 }
 section div.sobre-mestre h1 {
@@ -679,7 +679,7 @@ html {
 }
 
 /* Título dentro do card */
-.contact-card h3 {
+.contact-card h2 {
   font-family: "Anton", sans-serif;
   text-transform: uppercase;
   color: #000;

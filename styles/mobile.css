@@ -1,3 +1,95 @@
+@media screen and (max-width: 768px) {
+  /* == CARROSSEL == */
+  .urubus-carousel-img {
+    height: 75vh !important;
+    object-fit: cover;
+  }
+
+  /* 2. Configuração da CAIXA DE TEXTO no celular */
+  .caption-urubus {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    position: absolute !important;
+    width: 90% !important;
+    left: 5% !important;
+    right: 5% !important;
+    bottom: 20px !important;
+
+    padding: 1rem !important;
+    margin: 0 !important;
+
+    background-color: #ffffff !important;
+    border: 4px solid #fce20d !important;
+    z-index: 100 !important;
+  }
+
+  /* 3. Ajuste das fontes para não estourarem a caixa */
+  .caption-urubus h1 {
+    font-size: 1.5rem !important;
+    margin-bottom: 5px !important;
+  }
+
+  .caption-urubus h2 {
+    font-size: 0.9rem !important;
+    white-space: normal !important;
+  }
+
+  /* 4. Ajuste das setas para não ficarem em cima do texto */
+  .carousel-control-prev,
+  .carousel-control-next {
+    height: 100% !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    align-items: center !important;
+    padding-top: 0 !important;
+    width: 15% !important;
+    z-index: 20;
+  }
+
+  /* --- RESPONSIVIDADE DA TIMELINE --- */
+  /* Move a linha para a esquerda */
+  .timeline-container::after {
+    left: 31px;
+  }
+
+  /* Itens ocupam largura total */
+  .timeline-item {
+    width: 100%;
+    padding-left: 70px;
+    padding-right: 25px;
+  }
+
+  /* Reseta posicionamento left/right */
+  .timeline-item.left,
+  .timeline-item.right {
+    left: 0;
+  }
+
+  /* Ajusta setas para apontarem sempre para a esquerda */
+  .timeline-item.left .timeline-content::before,
+  .timeline-item.right .timeline-content::before {
+    left: -10px;
+    border-width: 10px 10px 10px 0;
+    border-color: transparent #fce20d transparent transparent;
+  }
+
+  /* Ajusta as bolinhas para a esquerda */
+  .timeline-item.left::after,
+  .timeline-item.right::after {
+    left: 18px;
+  }
+  .timeline-item.left,
+  .timeline-item.right {
+    transform: translateX(-30px);
+  }
+
+  .timeline-item.visible {
+    transform: translateX(0);
+  }
+}
+
 @media screen and (max-width: 630px) {
   header nav#nav-esq {
     display: flex;
@@ -14,11 +106,11 @@
     justify-content: center;
     text-align: center;
     margin-left: -3rem;
-    margin-right: 0; /* reset desktop auto margin */
+    margin-right: 0;
   }
 
   #lang-selector {
-    display: none; /* hide language selector on mobile */
+    display: none;
   }
 
   header nav#nav-esq ul#icone-menu {
@@ -87,7 +179,7 @@
       rgba(252, 226, 13, 0.65)
     );
     position: fixed;
-    top: 75px;
+    top: 85px;
     z-index: 1001;
     backdrop-filter: blur(0.75px);
   }
@@ -112,9 +204,10 @@
     overflow: hidden;
     height: 100vh;
   }
+
   /*== SOBRE ==*/
 
-  #sobre .card cartao3 {
+  #cartao3 {
     flex-direction: column-reverse;
   }
 
@@ -133,105 +226,11 @@
     padding-left: 20px;
     padding-right: 20px;
   }
-
-  @media (max-width: 768px) {
-    .urubus-carousel-img {
-      height: 75vh !important; /* Aumentei para 75% da tela */
-      object-fit: cover;
-    }
-
-    /* 2. Configuração da CAIXA DE TEXTO no celular */
-    .caption-urubus {
-      display: block !important; /* OBRIGA a aparecer */
-      opacity: 1 !important; /* Garante que não está transparente */
-      visibility: visible !important;
-
-      position: absolute !important;
-      width: 90% !important; /* Ocupa 90% da largura da tela */
-      left: 5% !important; /* Centraliza (5% esq + 90% + 5% dir) */
-      right: 5% !important;
-      bottom: 20px !important; /* Cola no fundo */
-
-      padding: 1rem !important; /* Padding menor que no desktop */
-      margin: 0 !important;
-
-      /* Garante que o fundo branco e a borda apareçam */
-      background-color: #ffffff !important;
-      border: 4px solid #fce20d !important;
-      z-index: 100 !important; /* Fica em cima da imagem */
-    }
-
-    /* 3. Ajuste das fontes para não estourarem a caixa */
-    .caption-urubus h1 {
-      font-size: 1.5rem !important;
-      margin-bottom: 5px !important;
-    }
-
-    .caption-urubus h2 {
-      font-size: 0.9rem !important;
-      white-space: normal !important; /* Permite quebrar linha se o texto for longo */
-    }
-
-    /* 4. Ajuste das setas para não ficarem em cima do texto */
-    .carousel-control-prev,
-    .carousel-control-next {
-      height: 100% !important; /* Ocupa a altura toda */
-      top: 0 !important;
-      bottom: 0 !important;
-      align-items: center !important; /* CENTRALIZA VERTICALMENTE */
-      padding-top: 0 !important; /* Remove o padding que empurrava pra baixo */
-      width: 15% !important; /* Área de clique lateral */
-      z-index: 20;
-    }
-  }
-  /* --- RESPONSIVIDADE DA TIMELINE --- */
-@media screen and (max-width: 768px) {
-  
-  /* Move a linha para a esquerda */
-  .timeline-container::after {
-    left: 31px;
-  }
-  
-  /* Itens ocupam largura total */
-  .timeline-item {
-    width: 100%;
-    padding-left: 70px; /* Espaço para a linha na esquerda */
-    padding-right: 25px;
-  }
-  
-  /* Reseta posicionamento left/right */
-  .timeline-item.left, 
-  .timeline-item.right {
-    left: 0;
-  }
-  
-  /* Ajusta setas para apontarem sempre para a esquerda */
-  .timeline-item.left .timeline-content::before,
-  .timeline-item.right .timeline-content::before {
-    left: -10px;
-    border-width: 10px 10px 10px 0;
-    border-color: transparent #fce20d transparent transparent;
-  }
-
-  /* Ajusta as bolinhas para a esquerda */
-  .timeline-item.left::after, 
-  .timeline-item.right::after {
-    left: 18px; /* Centraliza na linha que está em 31px */
-  }
-  .timeline-item.left,
-  .timeline-item.right {
-    transform: translateX(-30px); /* Começam um pouco para esquerda */
-  }
-  
-  .timeline-item.visible {
-    transform: translateX(0);
-  }
 }
 
 @media screen and (max-width: 576px) {
   .sponsor-card {
-    height: 140px; /* Cartões menores no celular */
+    height: 140px;
     padding: 15px;
   }
-}
 }

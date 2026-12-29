@@ -105,6 +105,7 @@ const translations = {
     "contato-desc":
       "Para propostas de patrocínio e assuntos institucionais, envie um e-mail para nossa equipe.",
     "contato-endereco": "Rua Bernardo Sayão, 100 Cidade Universitária, Campinas - SP",
+    "contato-endereco-texto": "Rua Bernardo Sayão, 100 Cidade Universitária, Campinas - SP",
   },
   en: {
     "nav-home": "HOME",
@@ -158,6 +159,7 @@ const translations = {
     "contato-desc":
       "For sponsorship proposals and institutional matters, send an email to our team.",
     "contato-endereco": "Rua Bernardo Sayão, 100 University City, Campinas - SP",
+    "contato-endereco-texto": "Rua Bernardo Sayão, 100 University City, Campinas - SP",
   },
 };
 
@@ -236,7 +238,8 @@ function escondermenu() {
 
 let controle = true;
 $("header nav#nav-esq ul#icone-menu").click(function () {
-  if (controle == true) {
+  const isAtivo = $("header nav#nav-esq ul#icone-menu").hasClass("ativo");
+  if (!isAtivo) {
     mostramenu();
     controle = false;
   } else {
@@ -263,6 +266,7 @@ $(window).resize(function () {
     // Reseta o controle do menu hamburguer
     controle = true;
     $("header nav#nav-esq ul#icone-menu").removeClass("ativo");
+    $("body").removeClass("no-scroll");
   }
 });
 window.addEventListener("scroll", function() {
