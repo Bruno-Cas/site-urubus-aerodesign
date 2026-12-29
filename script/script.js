@@ -301,7 +301,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const lang =
       document.documentElement.getAttribute("lang") === "en" ? "en" : "pt";
     const iframe = document.createElement("iframe");
-    iframe.src = "https://www.youtube-nocookie.com/embed/emwfA8nj730?autoplay=1";
     iframe.title = translations[lang]["hero-video-title"];
     iframe.setAttribute("data-i18n-title", "hero-video-title");
     iframe.setAttribute(
@@ -310,6 +309,19 @@ document.addEventListener("DOMContentLoaded", function () {
     );
     iframe.setAttribute("allowfullscreen", "");
     iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+
+    let videoUrl =
+      "https://www.youtube-nocookie.com/embed/emwfA8nj730?autoplay=1";
+    // O YouTube exige um Referer/Origin válido; em file:// não existe origem HTTP.
+    if (
+      window.location.protocol === "http:" ||
+      window.location.protocol === "https:"
+    ) {
+      videoUrl +=
+        "&origin=" + encodeURIComponent(window.location.origin);
+    }
+    iframe.src = videoUrl;
+
     heroVideo.replaceChildren(iframe);
     iframe.focus();
   });
