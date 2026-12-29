@@ -284,6 +284,12 @@ header nav#nav-esq ul#menu-principal li a:hover {
   transform: translateY(-2px);
 }
 
+header nav#nav-esq ul#menu-principal li a.active,
+header nav#nav-esq ul#menu-principal li a[aria-current="true"] {
+  border-bottom: var(--borda-espessa) solid var(--cor-amarela);
+  color: var(--cor-preta);
+}
+
 /* Language selector on the right */
 #lang-selector {
   display: flex;

@@ -315,6 +315,123 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
+// ==== MENU ATIVO (SCROLL SPY COM INTERSECTIONOBSERVER) ====
+document.addEventListener("DOMContentLoaded", function () {
+  const navLinks = Array.from(
+    document.querySelectorAll(
+      "header nav#nav-esq ul#menu-principal li a[href^='#']"
+    )
+  );
+  if (!navLinks.length) return;
+
+  const sectionItems = navLinks
+    .map(function (link) {
+      const id = link.getAttribute("href").slice(1);
+      const section = document.getElementById(id);
+      return section ? { id: id, link: link, section: section } : null;
+    })
+    .filter(Boolean);
+
+  if (!sectionItems.length) return;
+
+  const lastSectionId = sectionItems[sectionItems.length - 1].id;
+  let activeSectionId = null;
+  let wasAtPageBottom = false;
+
+  function setActiveSection(id) {
+    if (!id || id === activeSectionId) return;
+    activeSectionId = id;
+    sectionItems.forEach(function (item) {
+      const isActive = item.id === id;
+      item.link.classList.toggle("active", isActive);
+      if (isActive) {
+        item.link.setAttribute("aria-current", "true");
+      } else {
+        item.link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function isAtPageBottom() {
+    const doc = document.documentElement;
+    return window.innerHeight + window.scrollY >= doc.scrollHeight - 2;
+  }
+
+  function updateActiveFromLayout() {
+    if (isAtPageBottom()) {
+      setActiveSection(lastSectionId);
+      return;
+    }
+
+    // Linha de referência na mesma altura da margem inferior do observer (35% da viewport)
+    const triggerY = window.innerHeight * 0.35;
+    let currentId = sectionItems[0].id;
+    sectionItems.forEach(function (item) {
+      if (item.section.getBoundingClientRect().top <= triggerY) {
+        currentId = item.id;
+      }
+    });
+    setActiveSection(currentId);
+  }
+
+  sectionItems.forEach(function (item) {
+    item.link.addEventListener("click", function () {
+      setActiveSection(item.id);
+    });
+  });
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      function () {
+        if (!isAtPageBottom()) {
+          updateActiveFromLayout();
+        }
+      },
+      {
+        rootMargin: "-85px 0px -65% 0px",
+        threshold: 0,
+      }
+    );
+
+    sectionItems.forEach(function (item) {
+      observer.observe(item.section);
+    });
+  }
+
+  // Garante o link da última seção no fim da página e atualiza ao sair do rodapé
+  let bottomTicking = false;
+  function handleBottomFallback() {
+    bottomTicking = false;
+    const atBottom = isAtPageBottom();
+    if (atBottom) {
+      setActiveSection(lastSectionId);
+    } else if (wasAtPageBottom) {
+      updateActiveFromLayout();
+    }
+    wasAtPageBottom = atBottom;
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!bottomTicking) {
+        bottomTicking = true;
+        window.requestAnimationFrame(handleBottomFallback);
+      }
+    },
+    { passive: true }
+  );
+
+  wasAtPageBottom = isAtPageBottom();
+  if (wasAtPageBottom) {
+    setActiveSection(lastSectionId);
+  } else if ("IntersectionObserver" in window) {
+    window.requestAnimationFrame(updateActiveFromLayout);
+  } else {
+    updateActiveFromLayout();
+  }
+});
+
 // função mobile (JS puro)
 const iconeMenu = document.querySelector("header nav#nav-esq button#icone-menu");
 const menuPrincipal = document.querySelector(
