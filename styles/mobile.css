@@ -113,6 +113,16 @@
     display: none;
   }
 
+  /* Seletor de idioma dentro do menu hambúrguer (quando aberto) */
+  header nav#nav-esq ul#icone-menu.ativo ~ #lang-selector {
+    display: flex;
+    position: fixed;
+    left: 50%;
+    bottom: 2.5rem;
+    transform: translateX(-50%);
+    z-index: 1002;
+  }
+
   header nav#nav-esq ul#icone-menu {
     display: flex;
     position: relative;

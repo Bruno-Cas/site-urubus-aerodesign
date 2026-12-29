@@ -64,10 +64,12 @@ const translations = {
     "hero-cta": "CONHEÇA NOSSA EQUIPE",
     "sobre-quem-somos": "QUEM SOMOS",
     "sobre-a-equipe": "A EQUIPE",
+    "sobre-fundada": "Fundada em 2002, a Urubus Aerodesign é uma equipe extracurricular focada no desenvolvimento de aeromodelos competitivos. Administrada por alunos de diversos institutos da Universidade Estadual de Campinas (Unicamp), a equipe atua em todas as etapas da criação de uma aeronave radiocontrolada: desde o projeto conceitual até a manufatura. Anualmente, representa a Unicamp na competição SAE Brasil AeroDesign, buscando sempre inovar e atingir a excelência.",
     "sobre-card1-title": "Valores e missão",
     "sobre-card1-desc": "Nossa missão é desenvolver aeronaves de alto desempenho com inovação, excelência técnica e trabalho em equipe, representando a Unicamp com orgulho na competição SAE Brasil AeroDesign. Visamos ser referência em aerodesign universitário, unindo conhecimento teórico e prática de voo.",
     "sobre-card1-valores": "<strong>Nossos valores:</strong> competitividade, inovação, criatividade, cooperação e liderança.",
     "sobre-card3-title": "Não caminhamos sozinhos",
+    "sobre-card3-desc": "Nossas conquistas são possíveis apenas pelo apoio de nossos patrocinadores.",
     "sobre-btn-patroc": "Patrocinadores",
     "equipe-areas": "ÁREAS",
     "equipe-lead": "Conheça os departamentos técnicos da Urubus Aerodesign",
@@ -96,6 +98,24 @@ const translations = {
     "carousel-next": "Próximo",
     "trajetoria-titulo": "NOSSA TRAJETÓRIA",
     "trajetoria-lead": "A evolução da Urubus Aerodesign ao longo dos anos",
+    "timeline-2025-title": "ALGUM TITULO",
+    "timeline-2025-desc":
+      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+    "timeline-2024-title": "ALGUM TITULO",
+    "timeline-2024-desc":
+      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+    "timeline-2023-title": "ALGUM TITULO",
+    "timeline-2023-desc":
+      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+    "timeline-2018-title": "TITULO",
+    "timeline-2018-desc":
+      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+    "timeline-2016-title": "ALGUM TITULO",
+    "timeline-2016-desc":
+      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+    "timeline-2014-title": "ALGUM TITULO",
+    "timeline-2014-desc":
+      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
     "patro-titulo": "PATROCINADORES",
     "patro-lead": "Empresas que fazem nosso voo ser possível",
     "patro-btn-parceiro": "SEJA UM PARCEIRO",
@@ -118,10 +138,12 @@ const translations = {
     "hero-cta": "MEET OUR TEAM",
     "sobre-quem-somos": "WHO WE ARE",
     "sobre-a-equipe": "THE TEAM",
+    "sobre-fundada": "Founded in 2002, Urubus Aerodesign is an extracurricular team focused on the development of competitive model aircraft. Managed by students from various institutes of the State University of Campinas (Unicamp), the team works on all stages of creating a radio-controlled aircraft: from conceptual design to manufacturing. Every year, it represents Unicamp in the SAE Brasil AeroDesign competition, always seeking to innovate and achieve excellence.",
     "sobre-card1-title": "Values and Mission",
     "sobre-card1-desc": "Our mission is to develop high-performance aircraft with innovation, technical excellence and teamwork, representing Unicamp with pride in the SAE Brasil AeroDesign competition. We aim to be a reference in university aerodesign, combining theoretical knowledge and flight practice.",
     "sobre-card1-valores": "<strong>Our values:</strong> competitiveness, innovation, creativity, cooperation and leadership.",
     "sobre-card3-title": "We Do Not Walk Alone",
+    "sobre-card3-desc": "Our achievements are possible only with the support of our sponsors.",
     "sobre-btn-patroc": "Sponsors",
     "equipe-areas": "AREAS",
     "equipe-lead": "Get to know the technical departments of Urubus Aerodesign",
@@ -150,6 +172,24 @@ const translations = {
     "carousel-next": "Next",
     "trajetoria-titulo": "OUR JOURNEY",
     "trajetoria-lead": "The evolution of Urubus Aerodesign over the years",
+    "timeline-2025-title": "SOME TITLE",
+    "timeline-2025-desc":
+      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+    "timeline-2024-title": "SOME TITLE",
+    "timeline-2024-desc":
+      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+    "timeline-2023-title": "SOME TITLE",
+    "timeline-2023-desc":
+      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+    "timeline-2018-title": "TITLE",
+    "timeline-2018-desc":
+      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+    "timeline-2016-title": "SOME TITLE",
+    "timeline-2016-desc":
+      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
+    "timeline-2014-title": "SOME TITLE",
+    "timeline-2014-desc":
+      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."',
     "patro-titulo": "SPONSORS",
     "patro-lead": "Companies that make our flight possible",
     "patro-btn-parceiro": "BECOME A PARTNER",
@@ -164,7 +204,7 @@ const translations = {
 };
 
 function setLanguage(lang) {
-  document.documentElement.setAttribute("lang", lang);
+  document.documentElement.setAttribute("lang", lang === "pt" ? "pt-BR" : "en");
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (translations[lang] && translations[lang][key]) {
@@ -180,19 +220,23 @@ function setLanguage(lang) {
     }
   });
 
-  localStorage.setItem("urubus-lang", lang);
+  try {
+    localStorage.setItem("urubus-lang", lang);
+  } catch (e) {
+    // localStorage indisponível (ex.: modo privado)
+  }
 }
 
 function initLanguage() {
-  const saved = localStorage.getItem("urubus-lang");
+  let saved = null;
+  try {
+    saved = localStorage.getItem("urubus-lang");
+  } catch (e) {
+    // localStorage indisponível
+  }
   const lang = saved || "pt"; // default to Portuguese
   setLanguage(lang);
 }
-
-// Microsoft Translator widget callback
-window.MicrosoftTranslatorSetup = function () {
-  // Widget auto-initializes on the page
-};
 
 // Initialize language on DOM ready
 document.addEventListener("DOMContentLoaded", initLanguage);
