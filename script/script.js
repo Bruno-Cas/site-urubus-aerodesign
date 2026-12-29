@@ -1,6 +1,39 @@
 // ==== ENTRANCE ANIMATION ====
-window.addEventListener("load", function () {
-  const overlay = document.getElementById("entrance-wind");
+(function initEntrance() {
+  const overlay = document.getElementById("entrance-overlay");
+  if (!overlay) return;
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  let alreadyShown = false;
+  try {
+    alreadyShown = sessionStorage.getItem("urubus-entrance") === "1";
+  } catch (e) {
+    // sessionStorage indisponível
+  }
+
+  // Só exibe na primeira visita da sessão (e nunca com reduced motion)
+  if (alreadyShown || reduceMotion) {
+    overlay.remove();
+    return;
+  }
+
+  try {
+    sessionStorage.setItem("urubus-entrance", "1");
+  } catch (e) {
+    // sessionStorage indisponível
+  }
+
+  // Sem JS o site visível: esconder conteúdo e exibir overlay só via JS
+  const contentElements = document.querySelectorAll("header, main, footer");
+  contentElements.forEach(function (el) {
+    el.classList.add("content-hidden");
+  });
+  overlay.classList.add("entrance-active");
+
+  const windContainer = document.getElementById("entrance-wind");
   const windDensity = 120;
   let intervalId;
 
@@ -11,7 +44,7 @@ window.addEventListener("load", function () {
     const positionPercent = Math.random() * 50 + 25;
     line.style.left = positionPercent + "%";
 
-    let curveDirection = positionPercent < 50 ? -1 : 1;
+    const curveDirection = positionPercent < 50 ? -1 : 1;
     line.style.setProperty("--curve-dir", curveDirection);
 
     const height = Math.random() * 300 + 250;
@@ -23,7 +56,7 @@ window.addEventListener("load", function () {
 
     line.style.animation = `entranceWindDrop ${duration}s ease-in infinite`;
 
-    overlay.appendChild(line);
+    windContainer.appendChild(line);
 
     setTimeout(() => {
       line.remove();
@@ -32,24 +65,30 @@ window.addEventListener("load", function () {
 
   intervalId = setInterval(createWindLine, windDensity);
 
-  // After ~2 seconds, fade out the entrance and reveal the site
-  setTimeout(function () {
+  // No máximo ~1s de entrada, contado a partir do DOMContentLoaded
+  function revealSite() {
     clearInterval(intervalId);
 
-    const entranceOverlay = document.getElementById("entrance-overlay");
-    entranceOverlay.classList.add("fade-out");
+    overlay.classList.add("fade-out");
 
-    // Reveal all hidden content
-    document.querySelectorAll(".content-hidden").forEach(function (el) {
+    contentElements.forEach(function (el) {
       el.classList.remove("content-hidden");
       el.classList.add("content-visible");
     });
 
     setTimeout(function () {
-      entranceOverlay.remove();
+      overlay.remove();
     }, 700);
-  }, 2000);
-});
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      setTimeout(revealSite, 1000);
+    });
+  } else {
+    setTimeout(revealSite, 1000);
+  }
+})();
 
 // ==== CLIENT-SIDE TRANSLATION (PT <-> EN) ====
 const translations = {
@@ -251,66 +290,83 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-// função mobile
+// função mobile (JS puro)
+const iconeMenu = document.querySelector("header nav#nav-esq ul#icone-menu");
+const menuPrincipal = document.querySelector(
+  "header nav#nav-esq ul#menu-principal"
+);
+
 function mostramenu() {
+  if (!iconeMenu || !menuPrincipal) return;
+
   // Mostra o menu principal com animação
-  $("header nav#nav-esq ul#menu-principal")
-    .removeClass("animate__fadeOutRight")
-    .addClass("animate__animated animate__fadeInRight animate")
-    .css("display", "flex");
+  menuPrincipal.classList.remove("animate__fadeOutRight");
+  menuPrincipal.classList.add(
+    "animate__animated",
+    "animate__fadeInRight",
+    "animate",
+  );
+  menuPrincipal.style.display = "flex";
 
   // Adiciona a classe 'ativo' no pai dos ícones para disparar o CSS
-  $("header nav#nav-esq ul#icone-menu").addClass("ativo");
-  $("body").addClass("no-scroll");
+  iconeMenu.classList.add("ativo");
+  document.body.classList.add("no-scroll");
 }
 
 function escondermenu() {
-  $("header nav#nav-esq ul#menu-principal")
-    .removeClass("animate__fadeInRight")
-    .addClass("animate__animated animate__fadeOutRight animate");
+  if (!iconeMenu || !menuPrincipal) return;
+
+  menuPrincipal.classList.remove("animate__fadeInRight");
+  menuPrincipal.classList.add(
+    "animate__animated",
+    "animate__fadeOutRight",
+    "animate",
+  );
 
   setTimeout(() => {
-    $("header nav#nav-esq ul#menu-principal")
-      .css("display", "none")
-      .removeClass("animate__fadeOutRight");
+    menuPrincipal.style.display = "none";
+    menuPrincipal.classList.remove("animate__fadeOutRight");
   }, 500);
 
   // Remove a classe 'ativo' para os ícones voltarem ao normal
-  $("header nav#nav-esq ul#icone-menu").removeClass("ativo");
-  $("body").removeClass("no-scroll");
+  iconeMenu.classList.remove("ativo");
+  document.body.classList.remove("no-scroll");
 }
 
-let controle = true;
-$("header nav#nav-esq ul#icone-menu").click(function () {
-  const isAtivo = $("header nav#nav-esq ul#icone-menu").hasClass("ativo");
-  if (!isAtivo) {
-    mostramenu();
-    controle = false;
-  } else {
-    escondermenu();
-    controle = true;
-  }
-});
-$("header nav#nav-esq ul#menu-principal li a").click(function () {
-  // Verifica se a tela é pequena (mobile)
-  if ($(window).width() <= 630) {
-    escondermenu();
-    controle = true; // Reseta a variável de controle para o próximo clique abrir
-  }
-});
+if (iconeMenu) {
+  iconeMenu.addEventListener("click", function () {
+    if (!iconeMenu.classList.contains("ativo")) {
+      mostramenu();
+    } else {
+      escondermenu();
+    }
+  });
+}
 
-$(window).resize(function () {
-  if ($(window).width() > 630) {
+document
+  .querySelectorAll("header nav#nav-esq ul#menu-principal li a")
+  .forEach(function (link) {
+    link.addEventListener("click", function () {
+      // Verifica se a tela é pequena (mobile)
+      if (window.innerWidth <= 630) {
+        escondermenu();
+      }
+    });
+  });
+
+window.addEventListener("resize", function () {
+  if (window.innerWidth > 630 && menuPrincipal && iconeMenu) {
     // Se a tela for maior que 630px, remove o display: flex/none e as animações
-    $("header nav#nav-esq ul#menu-principal").css("display", "");
-    $("header nav#nav-esq ul#menu-principal").removeClass(
-      "animate__animated animate__fadeInRight animate__fadeOutRight",
+    menuPrincipal.style.display = "";
+    menuPrincipal.classList.remove(
+      "animate__animated",
+      "animate__fadeInRight",
+      "animate__fadeOutRight",
     );
 
-    // Reseta o controle do menu hamburguer
-    controle = true;
-    $("header nav#nav-esq ul#icone-menu").removeClass("ativo");
-    $("body").removeClass("no-scroll");
+    // Reseta o estado do menu hamburguer
+    iconeMenu.classList.remove("ativo");
+    document.body.classList.remove("no-scroll");
   }
 });
 window.addEventListener("scroll", function() {
