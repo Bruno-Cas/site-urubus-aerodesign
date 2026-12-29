@@ -88,6 +88,8 @@ const translations = {
     "nav-contato": "CONTATO",
     "hero-subtitle": "Equipe de Aerodesign da Universidade Estadual de Campinas",
     "hero-cta": "CONHEÇA NOSSA EQUIPE",
+    "hero-video-play": "Assistir ao vídeo da Urubus Aerodesign",
+    "hero-video-title": "Vídeo da Urubus Aerodesign",
     "sobre-quem-somos": "QUEM SOMOS",
     "sobre-a-equipe": "A EQUIPE",
     "sobre-fundada": "Fundada em 2002, a Urubus Aerodesign é uma equipe extracurricular focada no desenvolvimento de aeromodelos competitivos. Administrada por alunos de diversos institutos da Universidade Estadual de Campinas (Unicamp), a equipe atua em todas as etapas da criação de uma aeronave radiocontrolada: desde o projeto conceitual até a manufatura. Anualmente, representa a Unicamp na competição SAE Brasil AeroDesign, buscando sempre inovar e atingir a excelência.",
@@ -160,6 +162,8 @@ const translations = {
     "nav-contato": "CONTACT",
     "hero-subtitle": "Aerodesign Team of the University of Campinas",
     "hero-cta": "MEET OUR TEAM",
+    "hero-video-play": "Watch the Urubus Aerodesign video",
+    "hero-video-title": "Urubus Aerodesign video",
     "sobre-quem-somos": "WHO WE ARE",
     "sobre-a-equipe": "THE TEAM",
     "sobre-fundada": "Founded in 2002, Urubus Aerodesign is an extracurricular team focused on the development of competitive model aircraft. Managed by students from various institutes of the State University of Campinas (Unicamp), the team works on all stages of creating a radio-controlled aircraft: from conceptual design to manufacturing. Every year, it represents Unicamp in the SAE Brasil AeroDesign competition, always seeking to innovate and achieve excellence.",
@@ -234,6 +238,20 @@ function setLanguage(lang) {
     }
   });
 
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-aria-label");
+    if (translations[lang] && translations[lang][key]) {
+      el.setAttribute("aria-label", translations[lang][key]);
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-title");
+    if (translations[lang] && translations[lang][key]) {
+      el.setAttribute("title", translations[lang][key]);
+    }
+  });
+
   // Update active button state
   document.querySelectorAll("#lang-selector .lang-btn").forEach((btn) => {
     btn.classList.remove("active");
@@ -270,6 +288,30 @@ document.addEventListener("DOMContentLoaded", function () {
       const lang = this.getAttribute("data-lang");
       setLanguage(lang);
     });
+  });
+});
+
+// ==== VÍDEO DO HERO (iframe só é criado no clique) ====
+document.addEventListener("DOMContentLoaded", function () {
+  const heroVideo = document.getElementById("hero-video");
+  const playButton = document.getElementById("hero-video-play");
+  if (!heroVideo || !playButton) return;
+
+  playButton.addEventListener("click", function () {
+    const lang =
+      document.documentElement.getAttribute("lang") === "en" ? "en" : "pt";
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube-nocookie.com/embed/emwfA8nj730?autoplay=1";
+    iframe.title = translations[lang]["hero-video-title"];
+    iframe.setAttribute("data-i18n-title", "hero-video-title");
+    iframe.setAttribute(
+      "allow",
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    );
+    iframe.setAttribute("allowfullscreen", "");
+    iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    heroVideo.replaceChildren(iframe);
+    iframe.focus();
   });
 });
 

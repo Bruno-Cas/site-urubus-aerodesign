@@ -156,11 +156,6 @@
 }
 
 @media screen and (max-width: 630px) {
-  .chamada h1 img {
-    width: 225px !important;
-    height: auto;
-  }
-
   .chamada .chamada-subtitulo {
     font-size: 0.85rem !important;
     font-weight: 600;
