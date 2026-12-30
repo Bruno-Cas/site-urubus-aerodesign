@@ -1105,15 +1105,18 @@ button:focus-visible {
 }
 /* ==== FUNDO DO HERO ==== */
 header div.chamada {
+  margin-top: 85px;
+  min-height: calc(95vh - 85px);
+  border-top: 10px solid var(--cor-amarela);
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.92) 30%, rgba(255, 255, 255, 0.55)),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.28) 100%),
     url("../images/banner_aura.webp") center / cover no-repeat;
 }
 
 @media screen and (max-width: 1024px) {
   header div.chamada {
     background:
-      linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)),
+      linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.42)),
       url("../images/banner_aura.webp") center / cover no-repeat;
   }
 }
