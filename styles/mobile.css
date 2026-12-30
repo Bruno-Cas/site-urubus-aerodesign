@@ -156,12 +156,6 @@
 }
 
 @media screen and (max-width: 630px) {
-  .chamada .chamada-subtitulo {
-    font-size: 0.85rem !important;
-    font-weight: 600;
-    padding: 0 var(--espaco-sm);
-  }
-
   /*== SOBRE ==*/
 
   #cartao3 {

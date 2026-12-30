@@ -191,8 +191,7 @@ div.chamada a:hover {
   box-shadow: var(--sombra-sm);
 }
 
-.chamada h1,
-.chamada .chamada-subtitulo {
+.chamada h1 {
   position: relative;
   z-index: 2;
 }
@@ -337,7 +336,7 @@ header div.chamada {
   position: relative;
   z-index: 2;
   flex-shrink: 0;
-  width: min(560px, 88vw, 74vh);
+  width: min(728px, 96vh);
   max-width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: var(--raio-lg);
@@ -407,17 +406,6 @@ header div.chamada {
 .hero-video-play:focus-visible .hero-video-play-icon {
   background-color: var(--cor-amarela-hover);
   transform: translate(-50%, -50%) scale(1.08);
-}
-
-header div.chamada .chamada-subtitulo {
-  font-family: var(--fonte-texto);
-  font-size: 1.2rem;
-  font-weight: 500;
-  color: var(--cor-preta);
-  max-width: 90vw;
-  margin-top: 1.5rem;
-  margin-bottom: 0.2rem;
-  line-height: 1.5;
 }
 
 /* == SOBRE == */
@@ -970,10 +958,6 @@ h3 {
 .timeline-content h3 {
   line-height: 1.1;
   letter-spacing: 0.5px;
-}
-
-header div.chamada .chamada-subtitulo {
-  line-height: 1.6;
 }
 
 
